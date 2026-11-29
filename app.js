@@ -1,6 +1,6 @@
 (function(){
   /* ---- Analytics (GoatCounter): put your site code between the quotes, e.g. 'talasimia' ---- */
-  var GC='';
+  var GC='talasimiastudio';
   if(GC){var g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://'+GC+'.goatcounter.com/count');document.head.appendChild(g)}
 
   function $(i){return document.getElementById(i)}
