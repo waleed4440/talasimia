@@ -4,10 +4,10 @@
   if(GC){var g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://'+GC+'.goatcounter.com/count');document.head.appendChild(g)}
 
   function $(i){return document.getElementById(i)}
-  var L='ar',finished=false,days=0;
+  var L='ar',finished=false,skFinished=false,days=0;
   var TX={
-    ar:{launch:'الإطلاق: 27 ديسمبر 2027',out:'نزلت دلوقتي',soon:'ينزل 27/12/2027',left:function(d){return 'باقي '+d+' يوم'},menu:'القائمة',nav:'القائمة الرئيسية',view:'عرض الصورة',btn:'English'},
-    en:{launch:'Release: December 27, 2027',out:'Out now',soon:'Out 27/12/2027',left:function(d){return d+(d===1?' day left':' days left')},menu:'Menu',nav:'Main menu',view:'Image viewer',btn:'عربي'}
+    ar:{launch:'الإطلاق: 27 ديسمبر 2027',out:'نزلت دلوقتي',soon:'ينزل 27/12/2027',left:function(d){return 'باقي '+d+' يوم'},menu:'القائمة',nav:'القائمة الرئيسية',view:'عرض الصورة',btn:'English',sklaunch:'النسخة الكاملة: 10 ديسمبر 2026',skout:'النسخة الرسمية نزلت!'},
+    en:{launch:'Release: December 27, 2027',out:'Out now',soon:'Out 27/12/2027',left:function(d){return d+(d===1?' day left':' days left')},menu:'Menu',nav:'Main menu',view:'Image viewer',btn:'عربي',sklaunch:'Full version: December 10, 2026',skout:'The official version is out!'}
   };
   var drawer=$('drawer'),scrim=$('scrim'),burger=$('burger'),lb=$('lb'),lbimg=$('lbimg'),langBtn=$('lang');
 
@@ -58,6 +58,8 @@
     var t=TX[L],dt=$('date'),lf=$('left');
     if(dt){dt.textContent=finished?t.out:t.launch;dt.classList.toggle('out',finished)}
     if(lf)lf.textContent=finished?t.out:t.left(days);
+    var kd=$('kdate');
+    if(kd){kd.textContent=skFinished?t.skout:t.sklaunch;kd.classList.toggle('out',skFinished)}
   }
   var target=new Date(2027,11,27,0,0,0).getTime();
   function pad(n){return n<10?'0'+n:''+n}
@@ -81,6 +83,24 @@
     return true;
   }
 
+  /* ---- Skybound Crest full version countdown ---- */
+  var skTarget=new Date(2026,11,10,0,0,0).getTime();
+  function tickSk(){
+    var diff=skTarget-Date.now();
+    if(diff<=0){
+      var hr=$('khero');
+      if(hr)hr.classList.add('done');
+      skFinished=true;render();celebrate();
+      return false;
+    }
+    var s=Math.floor(diff/1000);
+    $('kd').textContent=Math.floor(s/86400);
+    $('kh').textContent=pad(Math.floor(s%86400/3600));
+    $('km').textContent=pad(Math.floor(s%3600/60));
+    $('ks').textContent=pad(s%60);
+    return true;
+  }
+
   /* ---- language ---- */
   var tr=document.querySelectorAll('[data-en]'),ta=document.querySelectorAll('[data-en-alt]');
   Array.prototype.forEach.call(tr,function(e){e.setAttribute('data-ar',e.innerHTML)});
@@ -99,5 +119,12 @@
   langBtn.onclick=function(){setLang(L==='ar'?'en':'ar')};
   var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
   setLang(saved==='en'?'en':'ar');
-  if($('date')||$('left')||$('d')){if(tick()){var iv=setInterval(function(){if(!tick())clearInterval(iv)},1000)}}
+  var diceLive=!!($('date')||$('left')||$('d')),skLive=!!$('kdate'),iv=null;
+  function loop(){
+    if(diceLive)diceLive=tick();
+    if(skLive)skLive=tickSk();
+    if(!diceLive&&!skLive&&iv)clearInterval(iv);
+  }
+  loop();
+  if(diceLive||skLive)iv=setInterval(loop,1000);
 })();
