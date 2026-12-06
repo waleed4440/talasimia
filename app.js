@@ -3,11 +3,14 @@
   var GC='talasimiastudio';
   if(GC){var g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://'+GC+'.goatcounter.com/count');document.head.appendChild(g)}
 
+  /* ---- Google Form links (create them in Google Forms, paste the share links here) ---- */
+  var FORMS={notify:'',feedback:''};
+
   function $(i){return document.getElementById(i)}
   var L='ar',finished=false,skFinished=false,days=0;
   var TX={
-    ar:{launch:'الإطلاق: 27 ديسمبر 2027',out:'نزلت دلوقتي',soon:'ينزل 27/12/2027',left:function(d){return 'باقي '+d+' يوم'},menu:'القائمة',nav:'القائمة الرئيسية',view:'عرض الصورة',btn:'English',sklaunch:'النسخة الكاملة: 10 ديسمبر 2026',skout:'النسخة الرسمية نزلت!'},
-    en:{launch:'Release: December 27, 2027',out:'Out now',soon:'Out 27/12/2027',left:function(d){return d+(d===1?' day left':' days left')},menu:'Menu',nav:'Main menu',view:'Image viewer',btn:'عربي',sklaunch:'Full version: December 10, 2026',skout:'The official version is out!'}
+    ar:{launch:'الإطلاق: 27 ديسمبر 2027',out:'نزلت دلوقتي',soon:'ينزل 27/12/2027',left:function(d){return 'باقي '+d+' يوم'},menu:'القائمة',nav:'القائمة الرئيسية',view:'عرض الصورة',btn:'English',duck:'اضغط على البطة',sklaunch:'النسخة الكاملة: 15 ديسمبر 2026',skout:'النسخة الرسمية نزلت!'},
+    en:{launch:'Release: December 27, 2027',out:'Out now',soon:'Out 27/12/2027',left:function(d){return d+(d===1?' day left':' days left')},menu:'Menu',nav:'Main menu',view:'Image viewer',btn:'عربي',duck:'Tap the duck',sklaunch:'Full version: December 15, 2026',skout:'The official version is out!'}
   };
   var drawer=$('drawer'),scrim=$('scrim'),burger=$('burger'),lb=$('lb'),lbimg=$('lbimg'),langBtn=$('lang');
 
@@ -69,6 +72,7 @@
       var hr=$('hero'),dl=$('dldice');
       if(hr)hr.classList.add('done');
       if(dl)dl.hidden=false;
+      var nf=$('notify');if(nf)nf.hidden=true;
       finished=true;render();celebrate();
       return false;
     }
@@ -84,7 +88,7 @@
   }
 
   /* ---- Skybound Crest full version countdown ---- */
-  var skTarget=new Date(2026,11,10,0,0,0).getTime();
+  var skTarget=new Date(2026,11,15,0,0,0).getTime();
   function tickSk(){
     var diff=skTarget-Date.now();
     if(diff<=0){
@@ -101,6 +105,51 @@
     return true;
   }
 
+  /* ---- forms ---- */
+  var nfb=$('notify'),fbx=$('fb'),fbb=$('fbbtn');
+  if(nfb&&FORMS.notify){nfb.href=FORMS.notify;nfb.hidden=false}
+  if(fbx&&FORMS.feedback){fbb.href=FORMS.feedback;fbx.hidden=false}
+
+  /* ---- tappable duck ---- */
+  var duckBtn=$('duckbtn'),sayEl=$('say'),actx=null,sayT=null;
+  function quack(){
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+      actx=actx||new AC();if(actx.state==='suspended')actx.resume();
+      var t=actx.currentTime;
+      [0,0.17].forEach(function(off,i){
+        var o=actx.createOscillator(),f=actx.createBiquadFilter(),g=actx.createGain();
+        o.type='sawtooth';
+        o.frequency.setValueAtTime(i?430:540,t+off);
+        o.frequency.exponentialRampToValueAtTime(i?250:310,t+off+0.13);
+        f.type='bandpass';f.frequency.value=1100;f.Q.value=3;
+        g.gain.setValueAtTime(0.0001,t+off);
+        g.gain.exponentialRampToValueAtTime(0.5,t+off+0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001,t+off+0.15);
+        o.connect(f);f.connect(g);g.connect(actx.destination);
+        o.start(t+off);o.stop(t+off+0.17);
+      });
+    }catch(e){}
+  }
+  function bubbles(){
+    for(var k=0;k<9;k++){
+      var b=document.createElement('i'),sz=8+Math.random()*16;
+      b.className='qb';b.style.width=b.style.height=sz+'px';
+      b.style.marginLeft=(-30+Math.random()*60)+'px';
+      b.style.setProperty('--x',(-40+Math.random()*80)+'px');
+      b.style.animationDelay=(Math.random()*0.25)+'s';
+      b.addEventListener('animationend',function(){if(this.parentNode)this.parentNode.removeChild(this)});
+      duckBtn.appendChild(b);
+    }
+  }
+  if(duckBtn){
+    duckBtn.addEventListener('click',function(){
+      quack();bubbles();
+      duckBtn.classList.remove('squish');void duckBtn.offsetWidth;duckBtn.classList.add('squish');
+      if(sayEl){sayEl.classList.add('on');clearTimeout(sayT);sayT=setTimeout(function(){sayEl.classList.remove('on')},900)}
+    });
+  }
+
   /* ---- language ---- */
   var tr=document.querySelectorAll('[data-en]'),ta=document.querySelectorAll('[data-en-alt]');
   Array.prototype.forEach.call(tr,function(e){e.setAttribute('data-ar',e.innerHTML)});
@@ -113,6 +162,7 @@
     var t=TX[l];
     burger.setAttribute('aria-label',t.menu);drawer.setAttribute('aria-label',t.nav);lb.setAttribute('aria-label',t.view);
     langBtn.textContent=t.btn;
+    if(duckBtn)duckBtn.setAttribute('aria-label',t.duck);
     render();
     try{localStorage.setItem('lang',l)}catch(e){}
   }

@@ -231,3 +231,16 @@ html[dir=ltr] .tl b{text-align:left}
 .floaters .fd{position:absolute;width:54px;height:49px;opacity:.45}
 .floaters .fd:nth-of-type(2n){width:40px;height:36px;opacity:.36}
 @media (prefers-reduced-motion:no-preference){.floaters .fd{animation:drift 7s ease-in-out infinite}}
+
+/* interactive */
+.duckbtn{display:block;background:none;border:0;padding:0;cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent;font:inherit}
+.duckbtn:focus-visible{outline:3px solid var(--amber);outline-offset:8px;border-radius:24px}
+.duckbtn.squish .duck{animation:squish .45s ease}
+@keyframes squish{0%{transform:scale(1)}30%{transform:scale(1.14,.82)}60%{transform:scale(.92,1.1)}100%{transform:scale(1)}}
+.say{position:absolute;top:-8px;inset-inline-end:-26px;padding:4px 14px;border-radius:16px;background:var(--ivory);color:var(--night);font-weight:700;opacity:0;transform:scale(.5);pointer-events:none;transition:opacity .15s,transform .2s}
+.say.on{opacity:1;transform:scale(1) rotate(-6deg)}
+.qb{position:absolute;left:50%;bottom:38%;border-radius:50%;border:2px solid rgba(243,239,230,.75);background:rgba(243,239,230,.14);pointer-events:none;animation:qrise 1.3s ease-out forwards}
+@keyframes qrise{from{transform:translate(0,0) scale(.4);opacity:.95}to{transform:translate(var(--x),-150px) scale(1);opacity:0}}
+.hero .notify{position:relative;z-index:2;margin-top:14px}
+.fb{margin-top:28px;padding:20px;border-radius:20px;text-align:center;background:var(--night2);border:1px dashed #3a3470}
+.fb p{margin:0 0 12px;max-width:none}
