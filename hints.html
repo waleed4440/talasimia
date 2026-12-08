@@ -8,7 +8,7 @@
 <script>try{if(localStorage.getItem('lang')==='en'){var h=document.documentElement;h.lang='en';h.dir='ltr'}}catch(e){}try{if(top!==self){document.documentElement.style.display='none';top.location=self.location}}catch(e){}</script>
 <title>تلميحات — Talasimia Studio</title>
 <meta name="description" content="ملفات وأدلة من عالم ألعاب Talasimia Studio.">
-<meta name="theme-color" content="#14122b">
+<meta name="theme-color" content="#060a07">
 <link rel="canonical" href="https://waleed4440.github.io/talasimia/hints.html">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
@@ -25,27 +25,37 @@
 <meta name="twitter:image" content="https://waleed4440.github.io/talasimia/og-image.jpg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Talasimia Studio", "url": "https://waleed4440.github.io/talasimia/", "logo": "https://waleed4440.github.io/talasimia/favicon.png", "sameAs": ["https://www.tiktok.com/@talasimia.studio", "https://x.com/talasimiastudio"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="p-hints">
 <header class="top">
   <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
-  <button class="lang" id="lang" type="button">English</button>
   <a class="brand" href="index.html"><img class="mark" alt="" width="40" height="40" src="favicon.png"><span class="bt">Talasimia <span>Studio</span></span></a>
+  <nav class="topnav" aria-label="القائمة الرئيسية">
+    <a href="index.html" data-en="Home">الرئيسية</a>
+    <a href="index.html#games" data-en="Games">الألعاب</a>
+    <a href="studio.html" data-en="About the studio">عن الاستوديو</a>
+    <a href="hints.html" aria-current="page" data-en="Hints">تلميحات</a>
+    <a href="social.html" data-en="Social Media">مواقع التواصل الاجتماعي</a>
+  </nav>
+  <button class="lang" id="lang" type="button">English</button>
 </header>
 <div class="scrim" id="scrim" hidden></div>
 <nav class="drawer" id="drawer" aria-label="القائمة الرئيسية">
   <button class="close" id="close" data-en="Close">إغلاق</button>
-  <a href="index.html" data-en="Home">الصفحة الرئيسية</a>
-  <a href="studio.html" data-en="Studio">الاستوديو</a>
+  <a href="index.html" data-en="Home">الرئيسية</a>
+  <a href="index.html#games" data-en="Games">الألعاب</a>
+  <a href="studio.html" data-en="About the studio">عن الاستوديو</a>
   <a href="hints.html" aria-current="page" data-en="Hints">تلميحات</a>
   <a href="social.html" data-en="Social Media">مواقع التواصل الاجتماعي</a>
 </nav>
 <main>
-<div class="wrap">
-  <h2 data-en="Hints">تلميحات</h2>
+<section class="phero">
+  <h1 data-en="Hints">تلميحات</h1>
   <p data-en="Files and clues for those who like to dig.">ملفات وأدلة للي بيحب يدوّر.</p>
+</section>
+<div class="wrap narrow">
   <div class="file">
     <div class="fi" aria-hidden="true">ZIP</div>
     <div class="fm"><b>hints.zip</b><small>ZIP · 689 KB</small></div>
@@ -54,9 +64,26 @@
 </div>
 </main>
 <div class="lb" id="lb" hidden role="dialog" aria-label="عرض الصورة"><img id="lbimg" alt=""></div>
-<footer>
-  <div class="flinks"><a href="https://www.tiktok.com/@talasimia.studio" target="_blank" rel="noopener noreferrer">TikTok</a><a href="https://x.com/talasimiastudio" target="_blank" rel="noopener noreferrer">X</a></div>
-  © Talasimia Studio 2027
+<footer class="ft">
+  <div class="ftg">
+    <div class="ftb">
+      <div class="brandrow"><img class="mark" alt="" width="40" height="40" src="favicon.png"><span>TALASIMIA STUDIO</span></div>
+      <p data-en="An Egyptian games studio. We make games for fun.">استوديو ألعاب مصري، بنصنع ألعاب للمتعة.</p>
+    </div>
+    <div class="ftc">
+      <h4 data-en="Links">روابط</h4>
+      <a href="index.html" data-en="Home">الرئيسية</a>
+      <a href="index.html#games" data-en="Games">الألعاب</a>
+      <a href="studio.html" data-en="About the studio">عن الاستوديو</a>
+      <a href="hints.html" data-en="Hints">تلميحات</a>
+    </div>
+    <div class="ftc">
+      <h4 data-en="Follow us">تابعنا</h4>
+      <a href="https://www.tiktok.com/@talasimia.studio" target="_blank" rel="noopener noreferrer">TikTok</a>
+      <a href="https://x.com/talasimiastudio" target="_blank" rel="noopener noreferrer">X</a>
+    </div>
+  </div>
+  <div class="copy"><span dir="ltr">© 2026 Talasimia Studio</span></div>
 </footer>
 <script src="app.js"></script>
 </body>

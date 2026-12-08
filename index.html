@@ -8,7 +8,7 @@
 <script>try{if(localStorage.getItem('lang')==='en'){var h=document.documentElement;h.lang='en';h.dir='ltr'}}catch(e){}try{if(top!==self){document.documentElement.style.display='none';top.location=self.location}}catch(e){}</script>
 <title>Talasimia Studio — استوديو ألعاب مصري</title>
 <meta name="description" content="Talasimia Studio: استوديو ألعاب مصري. DiceCity وSkybound Crest وExam cheats، ألعاب بنصنعها للمتعة.">
-<meta name="theme-color" content="#14122b">
+<meta name="theme-color" content="#060a07">
 <link rel="canonical" href="https://waleed4440.github.io/talasimia/index.html">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
@@ -25,82 +25,111 @@
 <meta name="twitter:image" content="https://waleed4440.github.io/talasimia/og-image.jpg">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Talasimia Studio", "url": "https://waleed4440.github.io/talasimia/", "logo": "https://waleed4440.github.io/talasimia/favicon.png", "sameAs": ["https://www.tiktok.com/@talasimia.studio", "https://x.com/talasimiastudio"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="p-home">
 <header class="top">
   <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
-  <button class="lang" id="lang" type="button">English</button>
   <a class="brand" href="index.html"><img class="mark" alt="" width="40" height="40" src="favicon.png"><span class="bt">Talasimia <span>Studio</span></span></a>
+  <nav class="topnav" aria-label="القائمة الرئيسية">
+    <a href="index.html" aria-current="page" data-en="Home">الرئيسية</a>
+    <a href="index.html#games" data-en="Games">الألعاب</a>
+    <a href="studio.html" data-en="About the studio">عن الاستوديو</a>
+    <a href="hints.html" data-en="Hints">تلميحات</a>
+    <a href="social.html" data-en="Social Media">مواقع التواصل الاجتماعي</a>
+  </nav>
+  <button class="lang" id="lang" type="button">English</button>
 </header>
 <div class="scrim" id="scrim" hidden></div>
 <nav class="drawer" id="drawer" aria-label="القائمة الرئيسية">
   <button class="close" id="close" data-en="Close">إغلاق</button>
-  <a href="index.html" aria-current="page" data-en="Home">الصفحة الرئيسية</a>
-  <a href="studio.html" data-en="Studio">الاستوديو</a>
+  <a href="index.html" aria-current="page" data-en="Home">الرئيسية</a>
+  <a href="index.html#games" data-en="Games">الألعاب</a>
+  <a href="studio.html" data-en="About the studio">عن الاستوديو</a>
   <a href="hints.html" data-en="Hints">تلميحات</a>
   <a href="social.html" data-en="Social Media">مواقع التواصل الاجتماعي</a>
 </nav>
 <main>
-<section class="hero2">
-  <div class="stars" aria-hidden="true"></div>
-  <button class="duck-wrap duckbtn" id="duckbtn" type="button" aria-label="اضغط على البطة"><svg class="duck" viewBox="0 0 200 180" width="170" height="153" focusable="false"><defs><linearGradient id="dkb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe46e"/><stop offset="1" stop-color="#f6a800"/></linearGradient><linearGradient id="dkw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8b414"/><stop offset="1" stop-color="#e09100"/></linearGradient></defs><g fill="none" stroke="#2ec4b6" stroke-width="3"><ellipse class="r1" cx="100" cy="158" rx="70" ry="9"/><ellipse class="r2" cx="100" cy="158" rx="95" ry="13"/></g><g class="dk"><path d="M148 104 Q176 96 186 74 Q184 108 150 126 Z" fill="url(#dkw)"/><ellipse cx="100" cy="118" rx="64" ry="40" fill="url(#dkb)"/><circle cx="70" cy="64" r="36" fill="url(#dkb)"/><path d="M86 104 Q122 88 146 112 Q126 140 90 130 Z" fill="url(#dkw)"/><path d="M40 62 Q12 56 8 70 Q16 84 42 78 Z" fill="#ff8a1f"/><path d="M40 70 Q22 74 12 70" fill="none" stroke="#c95f00" stroke-width="2" stroke-linecap="round"/><circle cx="60" cy="54" r="5.5" fill="#1b1533"/><circle cx="58.5" cy="52.2" r="1.8" fill="#fff"/><circle cx="52" cy="70" r="6" fill="#ff7aa8" opacity=".35"/><ellipse cx="82" cy="42" rx="12" ry="6" fill="#fff" opacity=".35" transform="rotate(-25 82 42)"/></g></svg><span class="say" id="say" data-en="Quack!">كواك!</span></button>
-  <h1 class="logo">Talasimia <span>Studio</span></h1>
-  <p class="tag" data-en="A games studio that tells stories.">استوديو ألعاب بيحكي قصص.</p>
-  <p class="sub" data-en="Egyptian games we make for fun.">ألعاب مصرية بنصنعها للمتعة.</p>
-  <div class="cta">
-    <a class="btn pri" href="#games" data-en="See our games">شوف ألعابنا</a>
-    <a class="btn" href="studio.html" data-en="About the studio">عن الاستوديو</a>
+<section class="hero3">
+  <div class="htxt">
+    <h1 class="logo">Talasimia <span>Studio</span></h1>
+    <p class="slogan" data-en="We make games… and build worlds">نصنع الألعاب… ونبني العوالم</p>
+    <p class="lead2" data-en="Talasimia Studio is an Egyptian studio of two: a programmer and a tester. We make games for fun.">Talasimia Studio استوديو مصري مكوّن من اتنين: مبرمج ومجرّب. بنصنع ألعاب للمتعة.</p>
+    <div class="cta">
+      <a class="btn pri" href="#games" data-en="Explore the games">استكشف الألعاب</a>
+      <a class="btn" href="studio.html" data-en="About the studio">عن الاستوديو</a>
+    </div>
+    <div class="pills">
+      <span class="pill" data-en="3 games now">3 ألعاب حالياً</span>
+      <span class="pill"><svg class="ai" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 10.5a6 6 0 0 1 12 0z" fill="currentColor"/><path d="M6 11.8h12v7a1.6 1.6 0 0 1-1.6 1.6H7.6A1.6 1.6 0 0 1 6 18.8z" fill="currentColor"/><path d="M8.2 4.2 7 2.4M15.8 4.2 17 2.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="9.5" cy="7.6" r=".9" fill="#060a07"/><circle cx="14.5" cy="7.6" r=".9" fill="#060a07"/></svg><span data-en="Available on Android">متاح على Android</span></span>
+      <span class="pill" data-en="DiceCity coming soon">DiceCity قريبًا</span>
+    </div>
   </div>
-  <span class="chev" aria-hidden="true"></span>
+  <div class="hvis">
+    <div class="vframe">
+      <img class="himg" src="studio.jpg" alt="Talasimia Studio" width="640" height="677">
+      <button class="duck-wrap duckbtn" id="duckbtn" type="button" aria-label="اضغط على البطة"><svg class="duck" viewBox="0 0 200 180" width="170" height="153" focusable="false"><defs><linearGradient id="dkb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe46e"/><stop offset="1" stop-color="#f6a800"/></linearGradient><linearGradient id="dkw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8b414"/><stop offset="1" stop-color="#e09100"/></linearGradient></defs><g fill="none" stroke="#7dff5a" stroke-width="3"><ellipse class="r1" cx="100" cy="158" rx="70" ry="9"/><ellipse class="r2" cx="100" cy="158" rx="95" ry="13"/></g><g class="dk"><path d="M148 104 Q176 96 186 74 Q184 108 150 126 Z" fill="url(#dkw)"/><ellipse cx="100" cy="118" rx="64" ry="40" fill="url(#dkb)"/><circle cx="70" cy="64" r="36" fill="url(#dkb)"/><path d="M86 104 Q122 88 146 112 Q126 140 90 130 Z" fill="url(#dkw)"/><path d="M40 62 Q12 56 8 70 Q16 84 42 78 Z" fill="#ff8a1f"/><path d="M40 70 Q22 74 12 70" fill="none" stroke="#c95f00" stroke-width="2" stroke-linecap="round"/><circle cx="60" cy="54" r="5.5" fill="#1b1533"/><circle cx="58.5" cy="52.2" r="1.8" fill="#fff"/><circle cx="52" cy="70" r="6" fill="#ff7aa8" opacity=".35"/><ellipse cx="82" cy="42" rx="12" ry="6" fill="#fff" opacity=".35" transform="rotate(-25 82 42)"/></g></svg><span class="say" id="say" data-en="Quack!">كواك!</span></button>
+    </div>
+  </div>
 </section>
-<div class="wrap" id="games">
-  <h2 data-en="Our Games">ألعابنا</h2>
-  <div class="cards">
+<div id="games">
+  <div class="sechead">
+    <h2 data-en="Our Games — Three Different Worlds">ألعابنا — ثلاثة عوالم مختلفة</h2>
+    <p data-en="Three games from Talasimia, each with its own idea and experience.">ثلاث ألعاب من Talasimia، كل لعبة بفكرة وتجربة مختلفة.</p>
+  </div>
+  <div class="cards3">
+    <a class="gc" href="skybound.html">
+      <div class="gci"><img src="skybound-card.jpg" alt="Skybound Crest" width="512" height="320" loading="lazy"><div class="gtags"><span data-en="Platformer">منصّات</span><span data-en="Bosses">زعماء</span><span data-en="Upgrades">ترقية القدرات</span></div></div>
+      <div class="gcb">
+        <h3>Skybound Crest</h3>
+        <p data-en="Fight through levels packed with monsters, traps and obstacles, beat the bosses, and upgrade your powers and your companion’s until you become the king of the game.">عدّي مراحل مليانة وحوش وفخاخ وعقبات، واهزم الزعماء، وطوّر قدراتك وقدرات رفيقك لحد ما تبقى ملك اللعبة.</p>
+        <div class="gmeta"><span class="plat"><svg class="ai" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 10.5a6 6 0 0 1 12 0z" fill="currentColor"/><path d="M6 11.8h12v7a1.6 1.6 0 0 1-1.6 1.6H7.6A1.6 1.6 0 0 1 6 18.8z" fill="currentColor"/><path d="M8.2 4.2 7 2.4M15.8 4.2 17 2.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="9.5" cy="7.6" r=".9" fill="#060a07"/><circle cx="14.5" cy="7.6" r=".9" fill="#060a07"/></svg>Android</span><span class="badge" data-en="Available on itch.io">متاحة على itch.io</span></div>
+        <span class="gbtn" data-en="View game">عرض اللعبة</span>
+      </div>
+    </a>
+    <a class="gc" href="exam.html">
+      <div class="gci"><img src="exam-card.jpg" alt="Exam cheats" width="640" height="400" loading="lazy"><div class="gtags"><span>3D</span><span data-en="Stealth">ستيلث</span><span data-en="Offline">أوفلاين</span></div></div>
+      <div class="gcb">
+        <h3>Exam cheats</h3>
+        <p data-en="You walked into the exam hall without studying. Answer, cheat, and don’t let the proctor see you.">دخلت قاعة الامتحان من غير ما تذاكر. جاوب، وغشّ، وخلّي المراقب ما يشوفكش.</p>
+        <div class="gmeta"><span class="plat"><svg class="ai" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 10.5a6 6 0 0 1 12 0z" fill="currentColor"/><path d="M6 11.8h12v7a1.6 1.6 0 0 1-1.6 1.6H7.6A1.6 1.6 0 0 1 6 18.8z" fill="currentColor"/><path d="M8.2 4.2 7 2.4M15.8 4.2 17 2.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="9.5" cy="7.6" r=".9" fill="#060a07"/><circle cx="14.5" cy="7.6" r=".9" fill="#060a07"/></svg>Android</span><span class="badge" data-en="Available on itch.io">متاحة على itch.io</span></div>
+        <span class="gbtn" data-en="View game">عرض اللعبة</span>
+      </div>
+    </a>
     <a class="gc soon" href="dicecity.html">
       <div class="gci"><img src="dicecity-card.jpg" alt="DiceCity" width="640" height="400" loading="lazy"></div>
       <div class="gcb">
         <h3>DiceCity</h3>
         <p data-en="Five years behind bars. One question: who tipped them off?">خمس سنين ورا القضبان. وسؤال واحد: مين اللي بلّغ؟</p>
-        <span class="badge" id="left">ينزل 27/12/2027</span>
+        <div class="gmeta"><span class="plat"><svg class="ai" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 10.5a6 6 0 0 1 12 0z" fill="currentColor"/><path d="M6 11.8h12v7a1.6 1.6 0 0 1-1.6 1.6H7.6A1.6 1.6 0 0 1 6 18.8z" fill="currentColor"/><path d="M8.2 4.2 7 2.4M15.8 4.2 17 2.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="9.5" cy="7.6" r=".9" fill="#060a07"/><circle cx="14.5" cy="7.6" r=".9" fill="#060a07"/></svg>Android</span><span class="badge" id="left">ينزل 27/12/2027</span></div>
+        <span class="gbtn" data-en="View game">عرض اللعبة</span>
       </div>
     </a>
-    <a class="gc" href="skybound.html">
-      <div class="gci"><img src="skybound-card.jpg" alt="Skybound Crest" width="512" height="320" loading="lazy"></div>
-      <div class="gcb">
-        <h3>Skybound Crest</h3>
-        <p data-en="Fight through levels packed with monsters, traps and obstacles, beat the bosses, and upgrade your powers and your companion’s until you become the king of the game.">عدّي مراحل مليانة وحوش وفخاخ وعقبات، واهزم الزعماء، وطوّر قدراتك وقدرات رفيقك لحد ما تبقى ملك اللعبة.</p>
-        <div class="chips"><span data-en="Platformer">منصّات</span><span data-en="Bosses">زعماء</span><span data-en="Upgrades">ترقية القدرات</span></div>
-        <span class="badge" data-en="Available on itch.io">متاحة على itch.io</span>
-      </div>
-    </a>
-    <a class="gc" href="exam.html">
-      <div class="gci"><img src="exam-card.jpg" alt="Exam cheats" width="640" height="400" loading="lazy"></div>
-      <div class="gcb">
-        <h3>Exam cheats</h3>
-        <p data-en="You walked into the exam hall without studying. Answer, cheat, and don’t let the proctor see you.">دخلت قاعة الامتحان من غير ما تذاكر. جاوب، وغشّ، وخلّي المراقب ما يشوفكش.</p>
-        <div class="chips"><span>3D</span><span data-en="Stealth">ستيلث</span><span data-en="Offline">أوفلاين</span></div>
-        <span class="badge" data-en="Available on itch.io">متاحة على itch.io</span>
-      </div>
-    </a>
-  </div>
-</div>
-<div class="band">
-  <div class="bandbox">
-    <h2 data-en="Follow us">تابعنا</h2>
-    <p data-en="Game news as it happens.">أخبار الألعاب أول بأول.</p>
-    <div class="cta">
-      <a class="btn" href="https://www.tiktok.com/@talasimia.studio" target="_blank" rel="noopener noreferrer">TikTok</a>
-      <a class="btn" href="https://x.com/talasimiastudio" target="_blank" rel="noopener noreferrer">X</a>
-    </div>
   </div>
 </div>
 </main>
 <div class="lb" id="lb" hidden role="dialog" aria-label="عرض الصورة"><img id="lbimg" alt=""></div>
-<footer>
-  <div class="flinks"><a href="https://www.tiktok.com/@talasimia.studio" target="_blank" rel="noopener noreferrer">TikTok</a><a href="https://x.com/talasimiastudio" target="_blank" rel="noopener noreferrer">X</a></div>
-  © Talasimia Studio 2027
+<footer class="ft">
+  <div class="ftg">
+    <div class="ftb">
+      <div class="brandrow"><img class="mark" alt="" width="40" height="40" src="favicon.png"><span>TALASIMIA STUDIO</span></div>
+      <p data-en="An Egyptian games studio. We make games for fun.">استوديو ألعاب مصري، بنصنع ألعاب للمتعة.</p>
+    </div>
+    <div class="ftc">
+      <h4 data-en="Links">روابط</h4>
+      <a href="index.html" data-en="Home">الرئيسية</a>
+      <a href="index.html#games" data-en="Games">الألعاب</a>
+      <a href="studio.html" data-en="About the studio">عن الاستوديو</a>
+      <a href="hints.html" data-en="Hints">تلميحات</a>
+    </div>
+    <div class="ftc">
+      <h4 data-en="Follow us">تابعنا</h4>
+      <a href="https://www.tiktok.com/@talasimia.studio" target="_blank" rel="noopener noreferrer">TikTok</a>
+      <a href="https://x.com/talasimiastudio" target="_blank" rel="noopener noreferrer">X</a>
+    </div>
+  </div>
+  <div class="copy"><span dir="ltr">© 2026 Talasimia Studio</span></div>
 </footer>
 <script src="app.js"></script>
 </body>

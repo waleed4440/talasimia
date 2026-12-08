@@ -4,7 +4,7 @@
   if(GC){var g=document.createElement('script');g.async=true;g.src='https://gc.zgo.at/count.js';g.setAttribute('data-goatcounter','https://'+GC+'.goatcounter.com/count');document.head.appendChild(g)}
 
   /* ---- Google Form links (create them in Google Forms, paste the share links here) ---- */
-  var FORMS={notify:'',feedback:''};
+  var FORMS={feedback:'https://docs.google.com/forms/d/e/1FAIpQLSfB6i-sB8DUi7QM_X2E_yr08K7TQn_4CKRXIXUrxPRhZcgs3Q/viewform'};
 
   function $(i){return document.getElementById(i)}
   var L='ar',finished=false,skFinished=false,days=0;
@@ -30,12 +30,12 @@
   /* ---- DiceCity skyline ---- */
   var sky=$('sky');
   if(sky){
-    var cols=['#f3efe6','#e63e8b','#ffb43b','#2ec4b6'];
+    var cols=['#eef6ea','#7dff5a','#b4ff39','#3df5a0'];
     var w=[44,62,40,80,52,64,42,72,50,60,44,76,48,58],hs=[90,140,70,170,110,150,80,160,100,130,75,165,95,120];
     w.forEach(function(x,i){
       var b=document.createElement('div');b.className='b';
       b.style.width=x+'px';b.style.height=hs[i]+'px';b.style.backgroundColor=cols[i%4];
-      b.style.backgroundImage='radial-gradient(circle,#14122b 3px,transparent 3.6px)';
+      b.style.backgroundImage='radial-gradient(circle,#060a07 3px,transparent 3.6px)';
       sky.appendChild(b);
     });
   }
@@ -72,7 +72,6 @@
       var hr=$('hero'),dl=$('dldice');
       if(hr)hr.classList.add('done');
       if(dl)dl.hidden=false;
-      var nf=$('notify');if(nf)nf.hidden=true;
       finished=true;render();celebrate();
       return false;
     }
@@ -106,8 +105,7 @@
   }
 
   /* ---- forms ---- */
-  var nfb=$('notify'),fbx=$('fb'),fbb=$('fbbtn');
-  if(nfb&&FORMS.notify){nfb.href=FORMS.notify;nfb.hidden=false}
+  var fbx=$('fb'),fbb=$('fbbtn');
   if(fbx&&FORMS.feedback){fbb.href=FORMS.feedback;fbx.hidden=false}
 
   /* ---- tappable duck ---- */
