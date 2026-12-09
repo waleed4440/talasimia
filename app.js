@@ -7,10 +7,10 @@
   var FORMS={feedback:'https://docs.google.com/forms/d/e/1FAIpQLSfB6i-sB8DUi7QM_X2E_yr08K7TQn_4CKRXIXUrxPRhZcgs3Q/viewform'};
 
   function $(i){return document.getElementById(i)}
-  var L='ar',finished=false,skFinished=false,days=0;
+  var L='ar',finished=false,skFinished=false,days=0,skDays=0;
   var TX={
-    ar:{launch:'الإطلاق: 27 ديسمبر 2027',out:'نزلت دلوقتي',soon:'ينزل 27/12/2027',left:function(d){return 'باقي '+d+' يوم'},menu:'القائمة',nav:'القائمة الرئيسية',view:'عرض الصورة',btn:'English',duck:'اضغط على البطة',sklaunch:'النسخة الكاملة: 15 ديسمبر 2026',skout:'النسخة الرسمية نزلت!'},
-    en:{launch:'Release: December 27, 2027',out:'Out now',soon:'Out 27/12/2027',left:function(d){return d+(d===1?' day left':' days left')},menu:'Menu',nav:'Main menu',view:'Image viewer',btn:'عربي',duck:'Tap the duck',sklaunch:'Full version: December 15, 2026',skout:'The official version is out!'}
+    ar:{launch:'الإطلاق: 27 ديسمبر 2027',out:'نزلت دلوقتي',soon:'ينزل 27/12/2027',left:function(d){return 'باقي '+d+' يوم'},menu:'القائمة',nav:'القائمة الرئيسية',view:'عرض الصورة',lbc:'إغلاق',lbp:'السابق',lbn:'التالي',btn:'English',annSoon:function(d){return d>0?'النسخة الكاملة من Skybound Crest بعد '+d+' يوم':'النسخة الكاملة من Skybound Crest بتنزل النهارده'},annOut:'النسخة الرسمية من Skybound Crest نزلت!',goSoon:'التفاصيل',goOut:'حمّلها',duck:'اضغط على البطة',sklaunch:'النسخة الكاملة: 15 ديسمبر 2026',skout:'النسخة الرسمية نزلت!'},
+    en:{launch:'Release: December 27, 2027',out:'Out now',soon:'Out 27/12/2027',left:function(d){return d+(d===1?' day left':' days left')},menu:'Menu',nav:'Main menu',view:'Image viewer',lbc:'Close',lbp:'Previous',lbn:'Next',btn:'عربي',annSoon:function(d){return d>0?'Skybound Crest full version in '+d+(d===1?' day':' days'):'Skybound Crest full version drops today'},annOut:'The official Skybound Crest is out!',goSoon:'Details',goOut:'Get it',duck:'Tap the duck',sklaunch:'Full version: December 15, 2026',skout:'The official version is out!'}
   };
   var drawer=$('drawer'),scrim=$('scrim'),burger=$('burger'),lb=$('lb'),lbimg=$('lbimg'),langBtn=$('lang');
 
@@ -22,10 +22,61 @@
   }
   burger.onclick=function(){setMenu(true)};
   scrim.onclick=$('close').onclick=function(){setMenu(false)};
+  var lbGroup=[],lbIdx=0,lbX=null;
   function closeLb(){lb.hidden=true}
-  lb.onclick=closeLb;
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){setMenu(false);closeLb()}});
-  document.addEventListener('click',function(e){var t=e.target;if(t&&t.matches&&t.matches('.shots img')){lbimg.src=t.src;lbimg.alt=t.alt;lb.hidden=false}});
+  function showLb(i){
+    lbIdx=(i+lbGroup.length)%lbGroup.length;
+    var im=lbGroup[lbIdx];lbimg.src=im.src;lbimg.alt=im.alt;
+    $('lbcount').textContent=(lbIdx+1)+' / '+lbGroup.length;
+  }
+  function arrows(){
+    /* the browser mirrors these two characters automatically in right-to-left pages */
+    $('lbprev').textContent='‹';$('lbnext').textContent='›';
+  }
+  function stepLb(n){showLb(lbIdx+n)}
+  lb.onclick=function(e){if(e.target===lb||e.target===lbimg)closeLb()};
+  $('lbclose').onclick=closeLb;
+  $('lbprev').onclick=function(e){e.stopPropagation();stepLb(-1)};
+  $('lbnext').onclick=function(e){e.stopPropagation();stepLb(1)};
+  lb.addEventListener('touchstart',function(e){lbX=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',function(e){
+    if(lbX===null||lbGroup.length<2)return;
+    var dx=e.changedTouches[0].clientX-lbX;lbX=null;
+    if(Math.abs(dx)<40)return;
+    var rtl=document.documentElement.dir==='rtl';
+    stepLb((dx<0)===rtl?-1:1);
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'){setMenu(false);closeLb();return}
+    if(lb.hidden)return;
+    var rtl=document.documentElement.dir==='rtl';
+    if(e.key==='ArrowLeft')stepLb(rtl?1:-1);
+    if(e.key==='ArrowRight')stepLb(rtl?-1:1);
+  });
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(t&&t.matches&&t.matches('.shots img')){
+      lbGroup=Array.prototype.slice.call(t.parentNode.querySelectorAll('img'));
+      if(lbGroup.length<2)lb.setAttribute('data-single','');else lb.removeAttribute('data-single');
+      arrows();showLb(lbGroup.indexOf(t));lb.hidden=false;
+    }
+  });
+
+  /* ---- click tracking (GoatCounter events) ---- */
+  function track(path,title){
+    try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:path,title:title,event:true})}catch(e){}
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a'):null;if(!a)return;
+    var h=a.getAttribute('href')||'';
+    if(h.indexOf('itch.io/skybound')>-1)track('download-skybound','Skybound Crest download');
+    else if(h.indexOf('itch.io/exam')>-1)track('download-exam','Exam cheats download');
+    else if(h.indexOf('itch.io/dicecity')>-1)track('download-dicecity','DiceCity download');
+    else if(h.indexOf('docs.google.com/forms')>-1)track('feedback-click','Feedback form');
+    else if(h.indexOf('tiktok.com')>-1)track('click-tiktok','TikTok');
+    else if(h.indexOf('x.com/')>-1)track('click-x','X');
+    else if(h.indexOf('hints.zip')>-1)track('download-hints','Hints zip');
+  });
 
   /* ---- DiceCity skyline ---- */
   var sky=$('sky');
@@ -61,6 +112,8 @@
     var t=TX[L],dt=$('date'),lf=$('left');
     if(dt){dt.textContent=finished?t.out:t.launch;dt.classList.toggle('out',finished)}
     if(lf)lf.textContent=finished?t.out:t.left(days);
+    var an=$('annText'),ag=$('annGo');
+    if(an){an.textContent=skFinished?t.annOut:t.annSoon(skDays);if(ag)ag.textContent=skFinished?t.goOut:t.goSoon}
     var kd=$('kdate');
     if(kd){kd.textContent=skFinished?t.skout:t.sklaunch;kd.classList.toggle('out',skFinished)}
   }
@@ -91,16 +144,20 @@
   function tickSk(){
     var diff=skTarget-Date.now();
     if(diff<=0){
-      var hr=$('khero');
+      var hr=$('khero'),bn=$('announce');
       if(hr)hr.classList.add('done');
+      if(bn&&diff<-14*86400000)bn.hidden=true;
       skFinished=true;render();celebrate();
       return false;
     }
-    var s=Math.floor(diff/1000);
-    $('kd').textContent=Math.floor(s/86400);
-    $('kh').textContent=pad(Math.floor(s%86400/3600));
-    $('km').textContent=pad(Math.floor(s%3600/60));
-    $('ks').textContent=pad(s%60);
+    var s=Math.floor(diff/1000);skDays=Math.floor(s/86400);
+    if($('kd')){
+      $('kd').textContent=skDays;
+      $('kh').textContent=pad(Math.floor(s%86400/3600));
+      $('km').textContent=pad(Math.floor(s%3600/60));
+      $('ks').textContent=pad(s%60);
+    }
+    render();
     return true;
   }
 
@@ -142,7 +199,7 @@
   }
   if(duckBtn){
     duckBtn.addEventListener('click',function(){
-      quack();bubbles();
+      quack();bubbles();track('duck-quack','Duck quack');
       duckBtn.classList.remove('squish');void duckBtn.offsetWidth;duckBtn.classList.add('squish');
       if(sayEl){sayEl.classList.add('on');clearTimeout(sayT);sayT=setTimeout(function(){sayEl.classList.remove('on')},900)}
     });
@@ -183,7 +240,11 @@
     Array.prototype.forEach.call(ta,function(e){e.setAttribute('alt',en?e.getAttribute('data-en-alt'):e.getAttribute('data-ar-alt'))});
     var t=TX[l];
     burger.setAttribute('aria-label',t.menu);drawer.setAttribute('aria-label',t.nav);lb.setAttribute('aria-label',t.view);
+    $('lbclose').setAttribute('aria-label',t.lbc);$('lbprev').setAttribute('aria-label',t.lbp);$('lbnext').setAttribute('aria-label',t.lbn);
     langBtn.textContent=t.btn;
+    arrows();
+    var te=h.getAttribute('data-title-en');
+    if(te){if(!h.getAttribute('data-title-ar'))h.setAttribute('data-title-ar',document.title);document.title=en?te:h.getAttribute('data-title-ar')}
     if(duckBtn)duckBtn.setAttribute('aria-label',t.duck);
     render();
     try{localStorage.setItem('lang',l)}catch(e){}
@@ -191,7 +252,7 @@
   langBtn.onclick=function(){setLang(L==='ar'?'en':'ar')};
   var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
   setLang(saved==='en'?'en':'ar');
-  var diceLive=!!($('date')||$('left')||$('d')),skLive=!!$('kdate'),iv=null;
+  var diceLive=!!($('date')||$('left')||$('d')),skLive=!!($('kdate')||$('annText')),iv=null;
   function loop(){
     if(diceLive)diceLive=tick();
     if(skLive)skLive=tickSk();
