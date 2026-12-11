@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-n3PGOHTi1xaJWSfwaTMBwrnS5BRQtDTt7/E+wsjRV8A='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://talasimiastudio.goatcounter.com; connect-src https://talasimiastudio.goatcounter.com/count; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-JqnTc8iQc9O8jN3avR5CIgCMDQFkEJfEcX0LbtY0nOM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://talasimiastudio.goatcounter.com; connect-src https://talasimiastudio.goatcounter.com/count; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script>try{if(localStorage.getItem('lang')==='en'){var h=document.documentElement;h.lang='en';h.dir='ltr'}}catch(e){}try{if(top!==self){document.documentElement.style.display='none';top.location=self.location}}catch(e){}</script>
+<script>try{var l=localStorage.getItem('lang');if(!l){var u=navigator.userAgent||'';var n=((navigator.languages&&navigator.languages[0])||navigator.language||'ar').toLowerCase();l=(/bot|crawl|spider|lighthouse|facebookexternalhit|preview/i.test(u)||n.indexOf('ar')===0)?'ar':'en'}if(l==='en'){var h=document.documentElement;h.lang='en';h.dir='ltr'}}catch(e){}try{if(top!==self){document.documentElement.style.display='none';top.location=self.location}}catch(e){}</script>
 <title>DiceCity — Talasimia Studio</title>
 <meta name="description" content="DiceCity لعبة من Talasimia Studio: كريم خرج من السجن بعد 5 سنين، وبيدوّر على اللي بلّغ عنه. بتنزل 27 ديسمبر 2027.">
 <meta name="theme-color" content="#060a07">
 <link rel="canonical" href="https://waleed4440.github.io/talasimia/dicecity.html">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Talasimia Studio">
 <meta property="og:title" content="DiceCity — Talasimia Studio">
@@ -50,6 +51,7 @@
   <a href="studio.html" data-en="About the studio">عن الاستوديو</a>
   <a href="hints.html" data-en="Hints">تلميحات</a>
   <a href="social.html" data-en="Social Media">مواقع التواصل الاجتماعي</a>
+  <button class="btn installBtn dinst" type="button" hidden data-en="Install the app">ثبّت كتطبيق</button>
 </nav>
 <main id="main" tabindex="-1">
 <div class="hero" id="hero">
@@ -64,6 +66,10 @@
   <div class="skyline" id="sky" aria-hidden="true"></div>
 </div>
 <div class="wrap">
+  <div class="infobox">
+    <h2 data-en="Game info">معلومات اللعبة</h2>
+    <div class="igrid"><div><span class="k" data-en="Platform">المنصة</span><b>Android</b></div><div><span class="k" data-en="Status">الحالة</span><b data-en="Out December 27, 2027">تنزل 27 ديسمبر 2027</b></div></div>
+  </div>
   <h2 data-en="Karim’s Story">قصة كريم</h2>
   <p data-en="You’re Karim. You spent 5 years in prison after someone reported your spot. Now you’re out, the city has changed, and anyone in it could be the one who sold you out.">اسمك كريم. قعدت 5 سنين في السجن بعد ما حد بلّغ عن مكان شغلك. دلوقتي إنت برّه، والمدينة اتغيّرت، وكل واحد فيها ممكن يكون هو اللي باعك.</p>
     <div class="grid">

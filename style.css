@@ -396,3 +396,25 @@ main:focus{outline:none}
 .lbclose{top:18px;transform:none;inset-inline-end:14px;font-size:1.6rem;padding:0 0 2px}
 .lbcount{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);direction:ltr;color:var(--ivory);font-weight:700;background:rgba(6,10,7,.8);padding:2px 12px;border-radius:99px}
 .lb[data-single] .lbprev,.lb[data-single] .lbnext,.lb[data-single] .lbcount{display:none}
+
+/* v6 */
+.infobox{margin:0 0 10px}
+.igrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:16px}
+.igrid>div{padding:12px 14px;border-radius:10px;border:1px solid rgba(180,255,57,.25);background:var(--night2)}
+.igrid .k{display:block;color:var(--muted);font-size:.82rem}
+.igrid b{font-weight:800}
+.dicebox{margin:0 0 28px;padding:20px;border-radius:10px;border:1px solid rgba(180,255,57,.35);background:linear-gradient(180deg,#0c130d,#08100a);box-shadow:0 10px 30px rgba(0,0,0,.45)}
+.dicebox h2{margin:0 0 6px;font-size:1.5rem}
+.dicebox>p{margin:0 0 18px;color:var(--muted)}
+.rollrow{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.dice3{flex:none;width:96px;height:96px;border-radius:18px;background:var(--ivory);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:14px;box-shadow:0 0 30px rgba(180,255,57,.25),inset 0 0 0 3px #c9d6c3}
+.dice3 i{width:17px;height:17px;border-radius:50%;background:#061006;place-self:center;opacity:0;transition:opacity .08s}
+.dice3 i.on{opacity:1}
+.dice3 .pa{grid-area:1/1}.dice3 .pb{grid-area:1/3}.dice3 .pc{grid-area:2/1}.dice3 .pd{grid-area:2/2}.dice3 .pe{grid-area:2/3}.dice3 .pf{grid-area:3/1}.dice3 .pg{grid-area:3/3}
+@media (prefers-reduced-motion:no-preference){.dice3.rolling{animation:rollit .9s ease}}
+@keyframes rollit{0%{transform:rotate(0) scale(1)}20%{transform:rotate(140deg) scale(1.15) translateY(-10px)}50%{transform:rotate(400deg) scale(.95)}80%{transform:rotate(620deg) scale(1.1) translateY(-6px)}100%{transform:rotate(720deg) scale(1)}}
+.rollside{flex:1;min-width:180px}
+.rollmsg{margin-top:12px;min-height:3.4em}
+.rollmsg span{display:block;color:var(--muted)}
+.rollmsg strong{display:block;font-size:1.5rem;color:var(--amber);text-shadow:0 0 16px rgba(180,255,57,.4)}
+.drawer .dinst{margin-top:auto}

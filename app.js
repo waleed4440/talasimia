@@ -9,8 +9,8 @@
   function $(i){return document.getElementById(i)}
   var L='ar',finished=false,skFinished=false,days=0,skDays=0;
   var TX={
-    ar:{launch:'الإطلاق: 27 ديسمبر 2027',out:'نزلت دلوقتي',soon:'ينزل 27/12/2027',left:function(d){return 'باقي '+d+' يوم'},menu:'القائمة',nav:'القائمة الرئيسية',view:'عرض الصورة',lbc:'إغلاق',lbp:'السابق',lbn:'التالي',btn:'English',annSoon:function(d){return d>0?'النسخة الكاملة من Skybound Crest بعد '+d+' يوم':'النسخة الكاملة من Skybound Crest بتنزل النهارده'},annOut:'النسخة الرسمية من Skybound Crest نزلت!',goSoon:'التفاصيل',goOut:'حمّلها',duck:'اضغط على البطة',sklaunch:'النسخة الكاملة: 15 ديسمبر 2026',skout:'النسخة الرسمية نزلت!'},
-    en:{launch:'Release: December 27, 2027',out:'Out now',soon:'Out 27/12/2027',left:function(d){return d+(d===1?' day left':' days left')},menu:'Menu',nav:'Main menu',view:'Image viewer',lbc:'Close',lbp:'Previous',lbn:'Next',btn:'عربي',annSoon:function(d){return d>0?'Skybound Crest full version in '+d+(d===1?' day':' days'):'Skybound Crest full version drops today'},annOut:'The official Skybound Crest is out!',goSoon:'Details',goOut:'Get it',duck:'Tap the duck',sklaunch:'Full version: December 15, 2026',skout:'The official version is out!'}
+    ar:{launch:'الإطلاق: 27 ديسمبر 2027',out:'نزلت دلوقتي',soon:'ينزل 27/12/2027',left:function(d){return 'باقي '+d+' يوم'},menu:'القائمة',nav:'القائمة الرئيسية',view:'عرض الصورة',lbc:'إغلاق',lbp:'السابق',lbn:'التالي',btn:'English',annSoon:function(d){return d>0?'النسخة الكاملة من Skybound Crest بعد '+d+' يوم':'النسخة الكاملة من Skybound Crest بتنزل النهارده'},annOut:'النسخة الرسمية من Skybound Crest نزلت!',goSoon:'التفاصيل',goOut:'حمّلها',duck:'اضغط على البطة',rolled:function(n){return 'طلع لك '+n},soonMsg:'Coming soon · قريبًا',sklaunch:'النسخة الكاملة: 15 ديسمبر 2026',skout:'النسخة الرسمية نزلت!'},
+    en:{launch:'Release: December 27, 2027',out:'Out now',soon:'Out 27/12/2027',left:function(d){return d+(d===1?' day left':' days left')},menu:'Menu',nav:'Main menu',view:'Image viewer',lbc:'Close',lbp:'Previous',lbn:'Next',btn:'عربي',annSoon:function(d){return d>0?'Skybound Crest full version in '+d+(d===1?' day':' days'):'Skybound Crest full version drops today'},annOut:'The official Skybound Crest is out!',goSoon:'Details',goOut:'Get it',duck:'Tap the duck',rolled:function(n){return 'You rolled '+n},soonMsg:'Coming soon',sklaunch:'Full version: December 15, 2026',skout:'The official version is out!'}
   };
   var drawer=$('drawer'),scrim=$('scrim'),burger=$('burger'),lb=$('lb'),lbimg=$('lbimg'),langBtn=$('lang');
 
@@ -229,11 +229,54 @@
     window.addEventListener('scroll',chk,{passive:true});chk();
   }
 
+  /* ---- dice game (Hints page) ---- */
+  var diceEl=$('dice'),rollBtn=$('rollBtn'),rollMsg=$('rollMsg'),lastRoll=0,rolling=false;
+  var FACES={1:'d',2:'ag',3:'adg',4:'abfg',5:'abdfg',6:'abcefg'};
+  function face(n){
+    Array.prototype.forEach.call(diceEl.querySelectorAll('i'),function(p){p.classList.toggle('on',FACES[n].indexOf(p.className.charAt(1))>-1)});
+  }
+  function renderRoll(){
+    if(!rollMsg)return;
+    if(!lastRoll){rollMsg.innerHTML='';return}
+    var t=TX[L];rollMsg.innerHTML='<span>'+t.rolled(lastRoll)+'</span><strong>'+t.soonMsg+'</strong>';
+  }
+  if(rollBtn&&diceEl){
+    face(6);
+    rollBtn.addEventListener('click',function(){
+      if(rolling)return;rolling=true;
+      track('dice-roll','Dice roll');
+      rollMsg.innerHTML='';lastRoll=0;
+      diceEl.classList.remove('rolling');void diceEl.offsetWidth;diceEl.classList.add('rolling');
+      var tk=setInterval(function(){face(1+Math.floor(Math.random()*6))},90);
+      setTimeout(function(){
+        clearInterval(tk);lastRoll=1+Math.floor(Math.random()*6);face(lastRoll);
+        diceEl.classList.remove('rolling');rolling=false;renderRoll();
+      },1000);
+    });
+  }
+
+  /* ---- install as an app + offline ---- */
+  var deferredInstall=null,instBtns=document.querySelectorAll('.installBtn');
+  function setInstall(show){Array.prototype.forEach.call(instBtns,function(b){b.hidden=!show})}
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredInstall=e;setInstall(true)});
+  window.addEventListener('appinstalled',function(){deferredInstall=null;setInstall(false);track('app-installed','App installed')});
+  Array.prototype.forEach.call(instBtns,function(b){
+    b.addEventListener('click',function(){
+      if(!deferredInstall)return;
+      track('install-click','Install click');
+      deferredInstall.prompt();
+      deferredInstall.userChoice.then(function(){deferredInstall=null;setInstall(false)},function(){});
+    });
+  });
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+  }
+
   /* ---- language ---- */
   var tr=document.querySelectorAll('[data-en]'),ta=document.querySelectorAll('[data-en-alt]');
   Array.prototype.forEach.call(tr,function(e){e.setAttribute('data-ar',e.innerHTML)});
   Array.prototype.forEach.call(ta,function(e){e.setAttribute('data-ar-alt',e.getAttribute('alt'))});
-  function setLang(l){
+  function setLang(l,keep){
     L=l;var en=l==='en',h=document.documentElement;
     h.lang=l;h.dir=en?'ltr':'rtl';
     Array.prototype.forEach.call(tr,function(e){e.innerHTML=en?e.getAttribute('data-en'):e.getAttribute('data-ar')});
@@ -247,11 +290,18 @@
     if(te){if(!h.getAttribute('data-title-ar'))h.setAttribute('data-title-ar',document.title);document.title=en?te:h.getAttribute('data-title-ar')}
     if(duckBtn)duckBtn.setAttribute('aria-label',t.duck);
     render();
-    try{localStorage.setItem('lang',l)}catch(e){}
+    renderRoll();
+    if(keep!==false){try{localStorage.setItem('lang',l)}catch(e){}}
   }
   langBtn.onclick=function(){setLang(L==='ar'?'en':'ar')};
+  function autoLang(){
+    var u=navigator.userAgent||'';
+    if(/bot|crawl|spider|lighthouse|facebookexternalhit|preview/i.test(u))return 'ar';
+    var n=((navigator.languages&&navigator.languages[0])||navigator.language||'ar').toLowerCase();
+    return n.indexOf('ar')===0?'ar':'en';
+  }
   var saved=null;try{saved=localStorage.getItem('lang')}catch(e){}
-  setLang(saved==='en'?'en':'ar');
+  if(saved==='en'||saved==='ar')setLang(saved,true);else setLang(autoLang(),false);
   var diceLive=!!($('date')||$('left')||$('d')),skLive=!!($('kdate')||$('annText')),iv=null;
   function loop(){
     if(diceLive)diceLive=tick();
