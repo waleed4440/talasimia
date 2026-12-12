@@ -1,5 +1,5 @@
 /* Talasimia Studio service worker: offline support, updates come first from the network */
-var V='talasimia-v1';
+var V='talasimia-v2';
 var CORE=['./','index.html','dicecity.html','skybound.html','exam.html','studio.html','hints.html','social.html','404.html','style.css','app.js','favicon.png','manifest.webmanifest'];
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(V).then(function(c){return c.addAll(CORE)}).then(function(){return self.skipWaiting()}));

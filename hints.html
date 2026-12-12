@@ -27,7 +27,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Talasimia Studio", "url": "https://waleed4440.github.io/talasimia/", "logo": "https://waleed4440.github.io/talasimia/favicon.png", "sameAs": ["https://www.tiktok.com/@talasimia.studio", "https://x.com/talasimiastudio"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261211c">
 </head>
 <body class="p-hints">
 <a class="skip" href="#main" data-en="Skip to content">تخطي إلى المحتوى</a>
@@ -62,13 +62,9 @@
   <div class="dicebox">
     <h2 data-en="Roll the dice">ارمِ النرد</h2>
     <p data-en="Roll the dice and see which hint you get.">ارمِ النرد وشوف التلميح اللي هيطلع لك.</p>
-    <div class="rollrow">
-      <div class="dice3" id="dice" aria-hidden="true"><i class="pa"></i><i class="pb"></i><i class="pc"></i><i class="pd"></i><i class="pe"></i><i class="pf"></i><i class="pg"></i></div>
-      <div class="rollside">
-        <button class="btn pri" id="rollBtn" type="button" data-en="Roll the dice">ارمِ النرد</button>
-        <div class="rollmsg" id="rollMsg" aria-live="polite"></div>
-      </div>
-    </div>
+    <div class="dstage"><div class="dwrap" id="dwrap"><div class="dcube" id="dcube" aria-hidden="true"><div class="cf cf1"><i class="pd"></i></div><div class="cf cf2"><i class="pa"></i><i class="pg"></i></div><div class="cf cf3"><i class="pa"></i><i class="pd"></i><i class="pg"></i></div><div class="cf cf4"><i class="pa"></i><i class="pb"></i><i class="pf"></i><i class="pg"></i></div><div class="cf cf5"><i class="pa"></i><i class="pb"></i><i class="pd"></i><i class="pf"></i><i class="pg"></i></div><div class="cf cf6"><i class="pa"></i><i class="pb"></i><i class="pc"></i><i class="pe"></i><i class="pf"></i><i class="pg"></i></div></div></div></div>
+    <div class="rollctl"><button class="btn pri big" id="rollBtn" type="button" data-en="Roll the dice">ارمِ النرد</button></div>
+    <div class="rollmsg" id="rollMsg" aria-live="polite"></div>
   </div>
   <div class="file">
     <div class="fi" aria-hidden="true">ZIP</div>
@@ -77,6 +73,7 @@
   </div>
 </div>
 </main>
+<div class="ihelp" id="ihelp" hidden role="dialog" aria-modal="true"><div class="ibox"><h3 id="ihTitle"></h3><ol id="ihSteps"></ol><div class="ihbtns"><button class="btn pri" id="ihCopy" type="button" hidden></button><button class="btn" id="ihClose" type="button"></button></div></div></div>
 <div class="lb" id="lb" hidden role="dialog" aria-label="عرض الصورة"><button class="lbx lbclose" id="lbclose" type="button" aria-label="إغلاق">×</button><button class="lbx lbprev" id="lbprev" type="button" aria-label="السابق">‹</button><img id="lbimg" alt=""><button class="lbx lbnext" id="lbnext" type="button" aria-label="التالي">›</button><span class="lbcount" id="lbcount"></span></div>
 <footer class="ft">
   <div class="ftg">
@@ -99,6 +96,6 @@
   </div>
   <div class="copy"><span dir="ltr">© 2026 Talasimia Studio</span></div>
 </footer>
-<script src="app.js"></script>
+<script src="app.js?v=20261211c"></script>
 </body>
 </html>

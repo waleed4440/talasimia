@@ -9,8 +9,20 @@
   function $(i){return document.getElementById(i)}
   var L='ar',finished=false,skFinished=false,days=0,skDays=0;
   var TX={
-    ar:{launch:'الإطلاق: 27 ديسمبر 2027',out:'نزلت دلوقتي',soon:'ينزل 27/12/2027',left:function(d){return 'باقي '+d+' يوم'},menu:'القائمة',nav:'القائمة الرئيسية',view:'عرض الصورة',lbc:'إغلاق',lbp:'السابق',lbn:'التالي',btn:'English',annSoon:function(d){return d>0?'النسخة الكاملة من Skybound Crest بعد '+d+' يوم':'النسخة الكاملة من Skybound Crest بتنزل النهارده'},annOut:'النسخة الرسمية من Skybound Crest نزلت!',goSoon:'التفاصيل',goOut:'حمّلها',duck:'اضغط على البطة',rolled:function(n){return 'طلع لك '+n},soonMsg:'Coming soon · قريبًا',sklaunch:'النسخة الكاملة: 15 ديسمبر 2026',skout:'النسخة الرسمية نزلت!'},
-    en:{launch:'Release: December 27, 2027',out:'Out now',soon:'Out 27/12/2027',left:function(d){return d+(d===1?' day left':' days left')},menu:'Menu',nav:'Main menu',view:'Image viewer',lbc:'Close',lbp:'Previous',lbn:'Next',btn:'عربي',annSoon:function(d){return d>0?'Skybound Crest full version in '+d+(d===1?' day':' days'):'Skybound Crest full version drops today'},annOut:'The official Skybound Crest is out!',goSoon:'Details',goOut:'Get it',duck:'Tap the duck',rolled:function(n){return 'You rolled '+n},soonMsg:'Coming soon',sklaunch:'Full version: December 15, 2026',skout:'The official version is out!'}
+    ar:{launch:'الإطلاق: 27 ديسمبر 2027',out:'نزلت دلوقتي',soon:'ينزل 27/12/2027',left:function(d){return 'باقي '+d+' يوم'},menu:'القائمة',nav:'القائمة الرئيسية',view:'عرض الصورة',lbc:'إغلاق',lbp:'السابق',lbn:'التالي',btn:'English',annSoon:function(d){return d>0?'النسخة الكاملة من Skybound Crest بعد '+d+' يوم':'النسخة الكاملة من Skybound Crest بتنزل النهارده'},annOut:'النسخة الرسمية من Skybound Crest نزلت!',goSoon:'التفاصيل',goOut:'حمّلها',duck:'اضغط على البطة',ih:{title:'تثبيت الموقع كتطبيق',close:'تمام',copy:'انسخ الرابط',copied:'اتنسخ الرابط',
+      ios:['افتح الموقع في Safari.','اضغط زرار المشاركة (المربع اللي فيه سهم لفوق).','اختار «إضافة إلى الشاشة الرئيسية».'],
+      inapp:['الموقع مفتوح جوه متصفح تطبيق تاني (زي تيك توك أو فيس بوك).','افتح قايمة التطبيق (⋮ أو ...) واختار «فتح في المتصفح».','وبعدها ثبّته من Chrome أو Safari.'],
+      android:['اضغط ⋮ (قايمة المتصفح فوق).','اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».','لو مش ظاهرة، حدّث الصفحة وجرّب تاني.'],
+      firefox:['اضغط ⋮ (قايمة المتصفح).','اختار «تثبيت».'],
+      samsung:['اضغط ☰ (قايمة المتصفح).','اختار «إضافة الصفحة إلى» ثم «الشاشة الرئيسية».'],
+      desktop:['افتح الموقع من Chrome أو Edge.','اضغط أيقونة التثبيت في آخر شريط العنوان.']},rolled:function(n){return 'الرقم اللي طلع لك'},soonMsg:'Coming soon',soonSub:'قريبًا',sklaunch:'النسخة الكاملة: 15 ديسمبر 2026',skout:'النسخة الرسمية نزلت!'},
+    en:{launch:'Release: December 27, 2027',out:'Out now',soon:'Out 27/12/2027',left:function(d){return d+(d===1?' day left':' days left')},menu:'Menu',nav:'Main menu',view:'Image viewer',lbc:'Close',lbp:'Previous',lbn:'Next',btn:'عربي',annSoon:function(d){return d>0?'Skybound Crest full version in '+d+(d===1?' day':' days'):'Skybound Crest full version drops today'},annOut:'The official Skybound Crest is out!',goSoon:'Details',goOut:'Get it',duck:'Tap the duck',ih:{title:'Install the site as an app',close:'Got it',copy:'Copy link',copied:'Link copied',
+      ios:['Open the site in Safari.','Tap the Share button (the square with an arrow pointing up).','Choose “Add to Home Screen”.'],
+      inapp:['The site is open inside another app’s browser (like TikTok or Facebook).','Open that app’s menu (⋮ or ...) and choose “Open in browser”.','Then install it from Chrome or Safari.'],
+      android:['Tap ⋮ (the browser menu at the top).','Choose “Install app” or “Add to Home screen”.','If you don’t see it, refresh the page and try again.'],
+      firefox:['Tap ⋮ (the browser menu).','Choose “Install”.'],
+      samsung:['Tap ☰ (the browser menu).','Choose “Add page to”, then “Home screen”.'],
+      desktop:['Open the site in Chrome or Edge.','Click the install icon at the end of the address bar.']},rolled:function(n){return 'Your number'},soonMsg:'Coming soon',soonSub:'',sklaunch:'Full version: December 15, 2026',skout:'The official version is out!'}
   };
   var drawer=$('drawer'),scrim=$('scrim'),burger=$('burger'),lb=$('lb'),lbimg=$('lbimg'),langBtn=$('lang');
 
@@ -230,42 +242,108 @@
   }
 
   /* ---- dice game (Hints page) ---- */
-  var diceEl=$('dice'),rollBtn=$('rollBtn'),rollMsg=$('rollMsg'),lastRoll=0,rolling=false;
-  var FACES={1:'d',2:'ag',3:'adg',4:'abfg',5:'abdfg',6:'abcefg'};
-  function face(n){
-    Array.prototype.forEach.call(diceEl.querySelectorAll('i'),function(p){p.classList.toggle('on',FACES[n].indexOf(p.className.charAt(1))>-1)});
+  var dcube=$('dcube'),dwrap=$('dwrap'),rollBtn=$('rollBtn'),rollMsg=$('rollMsg'),lastRoll=0,rolling=false,curX=0,curY=0;
+  /* rotation [x,y] that brings each face to the front */
+  var ORIENT={1:[0,0],6:[0,180],3:[0,-90],4:[0,90],2:[-90,0],5:[90,0]};
+  function setCube(x,y,anim){
+    dcube.style.transition=anim?'transform 1.25s cubic-bezier(.15,.8,.25,1)':'none';
+    dcube.style.transform='rotateX(-20deg) rotateY(25deg) rotateY('+y+'deg) rotateX('+x+'deg)';
   }
   function renderRoll(){
     if(!rollMsg)return;
     if(!lastRoll){rollMsg.innerHTML='';return}
-    var t=TX[L];rollMsg.innerHTML='<span>'+t.rolled(lastRoll)+'</span><strong>'+t.soonMsg+'</strong>';
+    var t=TX[L];
+    rollMsg.innerHTML='<div class="hnum">'+lastRoll+'</div><div><span>'+t.rolled(lastRoll)+'</span><strong>'+t.soonMsg+'</strong>'+(t.soonSub?'<span class="sub">'+t.soonSub+'</span>':'')+'</div>';
   }
-  if(rollBtn&&diceEl){
-    face(6);
+  function rattle(){
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+      actx=actx||new AC();if(actx.state==='suspended')actx.resume();
+      var t0=actx.currentTime,len=Math.floor(actx.sampleRate*0.05);
+      var buf=actx.createBuffer(1,len,actx.sampleRate),d=buf.getChannelData(0);
+      for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+      [0,.09,.17,.30,.43,.60,.80,1.02].forEach(function(h){
+        var s=actx.createBufferSource(),f=actx.createBiquadFilter(),g=actx.createGain();
+        s.buffer=buf;f.type='bandpass';f.frequency.value=1800+Math.random()*2200;f.Q.value=2;
+        g.gain.value=0.22*(1-h*0.5);
+        s.connect(f);f.connect(g);g.connect(actx.destination);s.start(t0+h);
+      });
+    }catch(e){}
+  }
+  function sparks(){
+    for(var k=0;k<12;k++){
+      var e=document.createElement('i'),a=Math.random()*Math.PI*2,r=70+Math.random()*50;
+      e.className='spark';
+      e.style.setProperty('--dx',Math.round(Math.cos(a)*r)+'px');e.style.setProperty('--dy',Math.round(Math.sin(a)*r)+'px');
+      e.addEventListener('animationend',function(){if(this.parentNode)this.parentNode.removeChild(this)});
+      dwrap.appendChild(e);
+    }
+  }
+  if(rollBtn&&dcube){
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setCube(ORIENT[6][0],ORIENT[6][1],false);curX=ORIENT[6][0];curY=ORIENT[6][1];
     rollBtn.addEventListener('click',function(){
-      if(rolling)return;rolling=true;
+      if(rolling)return;rolling=true;rollBtn.disabled=true;
       track('dice-roll','Dice roll');
       rollMsg.innerHTML='';lastRoll=0;
-      diceEl.classList.remove('rolling');void diceEl.offsetWidth;diceEl.classList.add('rolling');
-      var tk=setInterval(function(){face(1+Math.floor(Math.random()*6))},90);
+      var n=1+Math.floor(Math.random()*6),o=ORIENT[n];
+      var tx=o[0]+360*(Math.round(curX/360)+2+Math.floor(Math.random()*2));
+      var ty=o[1]+360*(Math.round(curY/360)+2+Math.floor(Math.random()*3));
+      curX=tx;curY=ty;
+      if(reduce){setCube(tx,ty,false)}
+      else{dwrap.classList.remove('rolling');void dwrap.offsetWidth;dwrap.classList.add('rolling');setCube(tx,ty,true);rattle()}
       setTimeout(function(){
-        clearInterval(tk);lastRoll=1+Math.floor(Math.random()*6);face(lastRoll);
-        diceEl.classList.remove('rolling');rolling=false;renderRoll();
-      },1000);
+        dwrap.classList.remove('rolling');lastRoll=n;rolling=false;rollBtn.disabled=false;
+        renderRoll();if(!reduce)sparks();
+      },reduce?150:1350);
     });
   }
 
   /* ---- install as an app + offline ---- */
   var deferredInstall=null,instBtns=document.querySelectorAll('.installBtn');
+  var standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone===true;
   function setInstall(show){Array.prototype.forEach.call(instBtns,function(b){b.hidden=!show})}
-  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredInstall=e;setInstall(true)});
+  /* the button is always offered, except inside the installed app itself */
+  setInstall(!standalone);
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredInstall=e});
   window.addEventListener('appinstalled',function(){deferredInstall=null;setInstall(false);track('app-installed','App installed')});
+  var ihelp=$('ihelp');
+  function platform(){
+    var u=navigator.userAgent||'';
+    if(/FBAN|FBAV|Instagram|TikTok|musical_ly|Bytedance|Snapchat|Twitter|Line\/|; wv\)/i.test(u))return 'inapp';
+    if(/iphone|ipad|ipod/i.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))return 'ios';
+    if(/SamsungBrowser/i.test(u))return 'samsung';
+    if(/android/i.test(u))return /firefox/i.test(u)?'firefox':'android';
+    return 'desktop';
+  }
+  function openHelp(){
+    var t=TX[L].ih,p=platform();
+    $('ihTitle').textContent=t.title;
+    $('ihSteps').innerHTML=t[p].map(function(x){return '<li>'+x+'</li>'}).join('');
+    $('ihClose').textContent=t.close;
+    var cp=$('ihCopy');cp.textContent=t.copy;cp.hidden=(p!=='inapp');
+    ihelp.hidden=false;
+    track('install-help','Install help '+p);
+  }
+  function closeHelp(){ihelp.hidden=true}
+  if(ihelp){
+    ihelp.addEventListener('click',function(e){if(e.target===ihelp)closeHelp()});
+    $('ihClose').onclick=closeHelp;
+    $('ihCopy').onclick=function(){
+      var b=this,t=TX[L].ih;
+      function done(){b.textContent=t.copied;setTimeout(function(){b.textContent=t.copy},1800)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(location.href).then(done,function(){})}
+    };
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')closeHelp()});
+  }
   Array.prototype.forEach.call(instBtns,function(b){
     b.addEventListener('click',function(){
-      if(!deferredInstall)return;
-      track('install-click','Install click');
-      deferredInstall.prompt();
-      deferredInstall.userChoice.then(function(){deferredInstall=null;setInstall(false)},function(){});
+      setMenu(false);
+      if(deferredInstall){
+        track('install-click','Install click');
+        deferredInstall.prompt();
+        deferredInstall.userChoice.then(function(){deferredInstall=null},function(){});
+      }else{openHelp()}
     });
   });
   if('serviceWorker' in navigator){
