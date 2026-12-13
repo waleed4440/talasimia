@@ -452,3 +452,12 @@ main:focus{outline:none}
 .ibox li::marker{color:var(--amber);font-weight:800}
 .ihbtns{display:flex;flex-wrap:wrap;gap:10px}
 .ihbtns .btn{flex:1;text-align:center;min-width:130px}
+
+/* platforms */
+.platrow{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.platrow .plat.hp{margin-top:0}
+.plat .tux{flex:none}
+.pl{display:inline-flex;align-items:center;gap:6px;margin-inline-end:12px;font-weight:800}
+.pl .ai{color:var(--amber)}
+
+.tux{display:block;flex:none;object-fit:contain;filter:drop-shadow(0 0 1px rgba(255,255,255,.7)) drop-shadow(0 0 3px rgba(180,255,57,.4))}
