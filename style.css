@@ -461,3 +461,6 @@ main:focus{outline:none}
 .pl .ai{color:var(--amber)}
 
 .tux{display:block;flex:none;object-fit:contain;filter:drop-shadow(0 0 1px rgba(255,255,255,.7)) drop-shadow(0 0 3px rgba(180,255,57,.4))}
+
+.shots{align-items:center}
+.shots.land img.pt{height:min(300px,72vw);width:auto}
