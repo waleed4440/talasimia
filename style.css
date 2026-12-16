@@ -464,3 +464,9 @@ main:focus{outline:none}
 
 .shots{align-items:center}
 .shots.land img.pt{height:min(300px,72vw);width:auto}
+
+/* AppGallery */
+.hw{flex:none}
+.dl.alt{display:block;width:fit-content;margin:12px auto 0;background:transparent;color:var(--amber);border:2px solid var(--amber);box-shadow:none}
+.dl.alt .hw{display:inline-block;vertical-align:-3px;margin-inline-end:8px}
+@media (hover:hover){.dl.alt:hover{background:var(--amber);color:#061006}}

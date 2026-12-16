@@ -83,6 +83,7 @@
     var h=a.getAttribute('href')||'';
     if(h.indexOf('itch.io/skybound')>-1)track('download-skybound','Skybound Crest download');
     else if(h.indexOf('itch.io/exam')>-1)track('download-exam','Exam cheats download');
+    else if(h.indexOf('appgallery.cloud.huawei.com')>-1)track('download-exam-appgallery','Exam cheats AppGallery download');
     else if(h.indexOf('itch.io/dicecity')>-1)track('download-dicecity','DiceCity download');
     else if(h.indexOf('docs.google.com/forms')>-1)track('feedback-click','Feedback form');
     else if(h.indexOf('tiktok.com')>-1)track('click-tiktok','TikTok');
