@@ -9,14 +9,14 @@
   function $(i){return document.getElementById(i)}
   var L='ar',finished=false,skFinished=false,days=0,skDays=0;
   var TX={
-    ar:{launch:'الإطلاق: 27 ديسمبر 2027',out:'نزلت دلوقتي',soon:'ينزل 27/12/2027',left:function(d){return 'باقي '+d+' يوم'},menu:'القائمة',nav:'القائمة الرئيسية',view:'عرض الصورة',lbc:'إغلاق',lbp:'السابق',lbn:'التالي',btn:'English',annSoon:function(d){return d>0?'النسخة الكاملة من Skybound Crest بعد '+d+' يوم':'النسخة الكاملة من Skybound Crest بتنزل النهارده'},annOut:'النسخة الرسمية من Skybound Crest نزلت!',goSoon:'التفاصيل',goOut:'حمّلها',duck:'اضغط على البطة',ih:{title:'تثبيت الموقع كتطبيق',close:'تمام',copy:'انسخ الرابط',copied:'اتنسخ الرابط',
+    ar:{launch:'الإطلاق: 27 ديسمبر 2027',out:'نزلت دلوقتي',soon:'ينزل 27/12/2027',left:function(d){return 'باقي '+d+' يوم'},menu:'القائمة',nav:'القائمة الرئيسية',view:'عرض الصورة',lbc:'إغلاق',lbp:'السابق',lbn:'التالي',btn:'English',annSoon:function(d){return d>0?'النسخة الكاملة من Skybound Crest بعد '+d+' يوم':'النسخة الكاملة من Skybound Crest بتنزل النهارده'},annOut:'النسخة الرسمية من Skybound Crest نزلت!',goSoon:'التفاصيل',goOut:'حمّلها',duck:'اضغط على البطة',mail:{subject:'اقتراح للاستوديو',body:'اكتب اقتراحك هنا:\n\n\n\nاللعبة (لو الاقتراح عن لعبة معينة): ',copied:'اتنسخ الإيميل'},rain:'مطرة بطط!',ih:{title:'تثبيت الموقع كتطبيق',close:'تمام',copy:'انسخ الرابط',copied:'اتنسخ الرابط',
       ios:['افتح الموقع في Safari.','اضغط زرار المشاركة (المربع اللي فيه سهم لفوق).','اختار «إضافة إلى الشاشة الرئيسية».'],
       inapp:['الموقع مفتوح جوه متصفح تطبيق تاني (زي تيك توك أو فيس بوك).','افتح قايمة التطبيق (⋮ أو ...) واختار «فتح في المتصفح».','وبعدها ثبّته من Chrome أو Safari.'],
       android:['اضغط ⋮ (قايمة المتصفح فوق).','اختار «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».','لو مش ظاهرة، حدّث الصفحة وجرّب تاني.'],
       firefox:['اضغط ⋮ (قايمة المتصفح).','اختار «تثبيت».'],
       samsung:['اضغط ☰ (قايمة المتصفح).','اختار «إضافة الصفحة إلى» ثم «الشاشة الرئيسية».'],
       desktop:['افتح الموقع من Chrome أو Edge.','اضغط أيقونة التثبيت في آخر شريط العنوان.']},rolled:function(n){return 'الرقم اللي طلع لك'},soonMsg:'Coming soon',soonSub:'قريبًا',sklaunch:'النسخة الكاملة: 15 ديسمبر 2026',skout:'النسخة الرسمية نزلت!'},
-    en:{launch:'Release: December 27, 2027',out:'Out now',soon:'Out 27/12/2027',left:function(d){return d+(d===1?' day left':' days left')},menu:'Menu',nav:'Main menu',view:'Image viewer',lbc:'Close',lbp:'Previous',lbn:'Next',btn:'عربي',annSoon:function(d){return d>0?'Skybound Crest full version in '+d+(d===1?' day':' days'):'Skybound Crest full version drops today'},annOut:'The official Skybound Crest is out!',goSoon:'Details',goOut:'Get it',duck:'Tap the duck',ih:{title:'Install the site as an app',close:'Got it',copy:'Copy link',copied:'Link copied',
+    en:{launch:'Release: December 27, 2027',out:'Out now',soon:'Out 27/12/2027',left:function(d){return d+(d===1?' day left':' days left')},menu:'Menu',nav:'Main menu',view:'Image viewer',lbc:'Close',lbp:'Previous',lbn:'Next',btn:'عربي',annSoon:function(d){return d>0?'Skybound Crest full version in '+d+(d===1?' day':' days'):'Skybound Crest full version drops today'},annOut:'The official Skybound Crest is out!',goSoon:'Details',goOut:'Get it',duck:'Tap the duck',mail:{subject:'Suggestion for the studio',body:'Write your suggestion here:\n\n\n\nGame (if it is about a specific game): ',copied:'Email copied'},rain:'Duck rain!',ih:{title:'Install the site as an app',close:'Got it',copy:'Copy link',copied:'Link copied',
       ios:['Open the site in Safari.','Tap the Share button (the square with an arrow pointing up).','Choose “Add to Home Screen”.'],
       inapp:['The site is open inside another app’s browser (like TikTok or Facebook).','Open that app’s menu (⋮ or ...) and choose “Open in browser”.','Then install it from Chrome or Safari.'],
       android:['Tap ⋮ (the browser menu at the top).','Choose “Install app” or “Add to Home screen”.','If you don’t see it, refresh the page and try again.'],
@@ -89,6 +89,7 @@
     else if(h.indexOf('tiktok.com')>-1)track('click-tiktok','TikTok');
     else if(h.indexOf('x.com/')>-1)track('click-x','X');
     else if(h.indexOf('youtube.com/')>-1)track('click-youtube','YouTube');
+    else if(h.indexOf('mailto:')===0)track('suggestion-email','Suggestion email');
     else if(h.indexOf('hints.zip')>-1)track('download-hints','Hints zip');
   });
 
@@ -211,9 +212,40 @@
       duckBtn.appendChild(b);
     }
   }
+  /* ---- surprise: 10 quick taps on the duck make it rain ducks ---- */
+  var tapN=0,tapT=0;
+  function toast(msg){
+    var t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=msg;
+    document.body.appendChild(t);
+    setTimeout(function(){if(t.parentNode)t.parentNode.removeChild(t)},3200);
+  }
+  function duckRain(){
+    track('duck-rain','Duck rain');
+    toast(TX[L].rain);
+    quack();setTimeout(quack,260);setTimeout(quack,520);
+    if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    var box=document.createElement('div');box.className='duckrain';box.setAttribute('aria-hidden','true');
+    box.innerHTML='<svg class="defs" width="0" height="0"><symbol id="rdsym" viewBox="0 0 200 180"><defs><linearGradient id="rdb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe46e"/><stop offset="1" stop-color="#f6a800"/></linearGradient><linearGradient id="rdw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8b414"/><stop offset="1" stop-color="#e09100"/></linearGradient></defs><path d="M148 104 Q176 96 186 74 Q184 108 150 126 Z" fill="url(#rdw)"/><ellipse cx="100" cy="118" rx="64" ry="40" fill="url(#rdb)"/><circle cx="70" cy="64" r="36" fill="url(#rdb)"/><path d="M86 104 Q122 88 146 112 Q126 140 90 130 Z" fill="url(#rdw)"/><path d="M40 62 Q12 56 8 70 Q16 84 42 78 Z" fill="#ff8a1f"/><circle cx="60" cy="54" r="5.5" fill="#1b1533"/><circle cx="58.5" cy="52.2" r="1.8" fill="#fff"/></symbol></svg>';
+    for(var k=0;k<44;k++){
+      var w=document.createElement('div');
+      w.innerHTML='<svg class="rd" viewBox="0 0 200 180"><use href="#rdsym"/></svg>';
+      var e=w.firstChild,sz=28+Math.random()*34;
+      e.style.left=(Math.random()*96)+'%';
+      e.style.width=sz+'px';e.style.height=(sz*0.9)+'px';
+      e.style.setProperty('--d',(2.4+Math.random()*2.2).toFixed(2)+'s');
+      e.style.setProperty('--dl',(Math.random()*1.8).toFixed(2)+'s');
+      e.style.setProperty('--r0',Math.round(-40+Math.random()*80)+'deg');
+      e.style.setProperty('--r1',Math.round(-80+Math.random()*160)+'deg');
+      box.appendChild(e);
+    }
+    document.body.appendChild(box);
+    setTimeout(function(){if(box.parentNode)box.parentNode.removeChild(box)},7000);
+  }
   if(duckBtn){
     duckBtn.addEventListener('click',function(){
       quack();bubbles();track('duck-quack','Duck quack');
+      var now=Date.now();tapN=(now-tapT>2500)?1:tapN+1;tapT=now;
+      if(tapN>=10){tapN=0;duckRain()}
       duckBtn.classList.remove('squish');void duckBtn.offsetWidth;duckBtn.classList.add('squish');
       if(sayEl){sayEl.classList.add('on');clearTimeout(sayT);sayT=setTimeout(function(){sayEl.classList.remove('on')},900)}
     });
@@ -352,6 +384,20 @@
     window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
   }
 
+  /* ---- suggestions page: open the email app with the message ready ---- */
+  var mailBtn=$('mailBtn'),copyMail=$('copyMail');
+  function mailHref(){
+    var m=TX[L].mail;
+    return 'mailto:talasimiastudio20112@gmail.com?subject='+encodeURIComponent(m.subject)+'&body='+encodeURIComponent(m.body);
+  }
+  if(copyMail){
+    copyMail.addEventListener('click',function(){
+      var b=this,old=b.innerHTML,addr='talasimiastudio20112@gmail.com';
+      function done(){b.textContent=TX[L].mail.copied;setTimeout(function(){b.innerHTML=old},1800)}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(addr).then(done,function(){})}
+    });
+  }
+
   /* ---- language ---- */
   var tr=document.querySelectorAll('[data-en]'),ta=document.querySelectorAll('[data-en-alt]');
   Array.prototype.forEach.call(tr,function(e){e.setAttribute('data-ar',e.innerHTML)});
@@ -365,6 +411,7 @@
     burger.setAttribute('aria-label',t.menu);drawer.setAttribute('aria-label',t.nav);lb.setAttribute('aria-label',t.view);
     $('lbclose').setAttribute('aria-label',t.lbc);$('lbprev').setAttribute('aria-label',t.lbp);$('lbnext').setAttribute('aria-label',t.lbn);
     langBtn.textContent=t.btn;
+    if(mailBtn)mailBtn.href=mailHref();
     arrows();
     var te=h.getAttribute('data-title-en');
     if(te){if(!h.getAttribute('data-title-ar'))h.setAttribute('data-title-ar',document.title);document.title=en?te:h.getAttribute('data-title-ar')}

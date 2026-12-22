@@ -1,15 +1,100 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-title-en="Suggestions — Talasimia Studio">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Talasimia Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'sha256-JqnTc8iQc9O8jN3avR5CIgCMDQFkEJfEcX0LbtY0nOM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https://talasimiastudio.goatcounter.com; connect-src https://talasimiastudio.goatcounter.com/count; object-src 'none'; base-uri 'self'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>try{var l=localStorage.getItem('lang');if(!l){var u=navigator.userAgent||'';var n=((navigator.languages&&navigator.languages[0])||navigator.language||'ar').toLowerCase();l=(/bot|crawl|spider|lighthouse|facebookexternalhit|preview/i.test(u)||n.indexOf('ar')===0)?'ar':'en'}if(l==='en'){var h=document.documentElement;h.lang='en';h.dir='ltr'}}catch(e){}try{if(top!==self){document.documentElement.style.display='none';top.location=self.location}}catch(e){}</script>
+<title>الاقتراحات — Talasimia Studio</title>
+<meta name="description" content="ابعت اقتراحك للاستوديو وهنقراه.">
+<meta name="theme-color" content="#060a07">
 <link rel="canonical" href="https://waleed4440.github.io/suggestions.html">
-<meta http-equiv="refresh" content="0; url=https://waleed4440.github.io/suggestions.html">
-<script>location.replace('https://waleed4440.github.io/suggestions.html'+location.hash)</script>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Talasimia Studio">
+<meta property="og:title" content="الاقتراحات — Talasimia Studio">
+<meta property="og:description" content="ابعت اقتراحك للاستوديو وهنقراه.">
+<meta property="og:url" content="https://waleed4440.github.io/suggestions.html">
+<meta property="og:image" content="https://waleed4440.github.io/og-image.jpg">
+<meta property="og:locale" content="ar_EG">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="الاقتراحات — Talasimia Studio">
+<meta name="twitter:description" content="ابعت اقتراحك للاستوديو وهنقراه.">
+<meta name="twitter:image" content="https://waleed4440.github.io/og-image.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Talasimia Studio", "url": "https://waleed4440.github.io/", "logo": "https://waleed4440.github.io/favicon.png", "sameAs": ["https://www.tiktok.com/@talasimia.studio", "https://x.com/talasimiastudio", "https://youtube.com/@talasimiastudio"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261211j">
 </head>
-<body style="margin:0;background:#060a07;color:#eef6ea;font-family:sans-serif;text-align:center;padding:48px 20px">
-<p>الموقع اتنقل لعنوان جديد.<br>The site has moved.</p>
-<p><a href="https://waleed4440.github.io/suggestions.html" style="color:#b4ff39;font-weight:700">https://waleed4440.github.io/suggestions.html</a></p>
+<body class="p-suggestions">
+<a class="skip" href="#main" data-en="Skip to content">تخطي إلى المحتوى</a>
+<header class="top">
+  <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
+  <a class="brand" href="index.html"><img class="mark" alt="" width="40" height="40" src="favicon.png"><span class="bt">Talasimia <span>Studio</span></span></a>
+  <nav class="topnav" aria-label="القائمة الرئيسية">
+    <a href="index.html" data-en="Home">الرئيسية</a>
+    <a href="index.html#games" data-en="Games">الألعاب</a>
+    <a href="studio.html" data-en="About the studio">عن الاستوديو</a>
+    <a href="hints.html" data-en="Hints">تلميحات</a>
+<a href="suggestions.html" aria-current="page" data-en="Suggestions">الاقتراحات</a>
+    <a href="suggestions.html" data-en="Social Media">مواقع التواصل الاجتماعي</a>
+  </nav>
+  <button class="lang" id="lang" type="button">English</button>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="drawer" id="drawer" aria-label="القائمة الرئيسية">
+  <button class="close" id="close" data-en="Close">إغلاق</button>
+  <a href="index.html" data-en="Home">الرئيسية</a>
+  <a href="index.html#games" data-en="Games">الألعاب</a>
+  <a href="studio.html" data-en="About the studio">عن الاستوديو</a>
+  <a href="hints.html" data-en="Hints">تلميحات</a>
+<a href="suggestions.html" aria-current="page" data-en="Suggestions">الاقتراحات</a>
+  <a href="suggestions.html" data-en="Social Media">مواقع التواصل الاجتماعي</a>
+  <button class="btn installBtn dinst" type="button" hidden data-en="Install the app">ثبّت كتطبيق</button>
+</nav>
+<main id="main" tabindex="-1">
+<section class="phero">
+  <h1 data-en="Suggestions">الاقتراحات</h1>
+  <p data-en="Want to send a suggestion to the studio?">عايز تبعت اقتراح للاستوديو؟</p>
+</section>
+<div class="wrap narrow">
+  <div class="sugbox">
+    <p class="sugtxt" data-en="Tell us what you’d like to see: an idea, a fix, or anything on your mind. The button opens your email app with the message ready to send.">قولنا إيه اللي نفسك تشوفه: فكرة، أو تعديل، أو أي حاجة في بالك. الزرار بيفتح تطبيق الإيميل عندك والرسالة جاهزة تتبعت.</p>
+    <div class="rollctl"><a class="btn pri big" id="mailBtn" href="mailto:talasimiastudio20112@gmail.com" data-en="Yes, send a suggestion">أيوه، ابعت اقتراح</a></div>
+    <div class="mailrow"><span class="mailaddr" dir="ltr">talasimiastudio20112@gmail.com</span><button class="btn" id="copyMail" type="button" data-en="Copy email">انسخ الإيميل</button></div>
+    <p class="sughint" data-en="If no email app opens, copy the address and send your message from any email app.">لو مفتحش تطبيق إيميل، انسخ العنوان وابعت رسالتك من أي تطبيق إيميل.</p>
+  </div>
+</div>
+</main>
+<div class="ihelp" id="ihelp" hidden role="dialog" aria-modal="true"><div class="ibox"><h3 id="ihTitle"></h3><ol id="ihSteps"></ol><div class="ihbtns"><button class="btn pri" id="ihCopy" type="button" hidden></button><button class="btn" id="ihClose" type="button"></button></div></div></div>
+<div class="lb" id="lb" hidden role="dialog" aria-label="عرض الصورة"><button class="lbx lbclose" id="lbclose" type="button" aria-label="إغلاق">×</button><button class="lbx lbprev" id="lbprev" type="button" aria-label="السابق">‹</button><img id="lbimg" alt=""><button class="lbx lbnext" id="lbnext" type="button" aria-label="التالي">›</button><span class="lbcount" id="lbcount"></span></div>
+<footer class="ft">
+  <div class="ftg">
+    <div class="ftb">
+      <div class="brandrow"><img class="mark" alt="" width="40" height="40" src="favicon.png"><span>TALASIMIA STUDIO</span></div>
+      <p data-en="An Egyptian games studio. We make games for fun.">استوديو ألعاب مصري، بنصنع ألعاب للمتعة.</p>
+    </div>
+    <div class="ftc">
+      <h4 data-en="Links">روابط</h4>
+      <a href="index.html" data-en="Home">الرئيسية</a>
+      <a href="index.html#games" data-en="Games">الألعاب</a>
+      <a href="studio.html" data-en="About the studio">عن الاستوديو</a>
+      <a href="hints.html" data-en="Hints">تلميحات</a>
+<a href="suggestions.html" data-en="Suggestions">الاقتراحات</a>
+    </div>
+    <div class="ftc">
+      <h4 data-en="Follow us">تابعنا</h4>
+      <a href="https://www.tiktok.com/@talasimia.studio" target="_blank" rel="noopener noreferrer">TikTok</a>
+      <a href="https://x.com/talasimiastudio" target="_blank" rel="noopener noreferrer">X</a>
+      <a href="https://youtube.com/@talasimiastudio" target="_blank" rel="noopener noreferrer">YouTube</a>
+    </div>
+  </div>
+  <div class="copy"><span dir="ltr">© 2026 Talasimia Studio</span></div>
+</footer>
+<script src="app.js?v=20261211j"></script>
 </body>
 </html>
