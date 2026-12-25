@@ -1,0 +1,78 @@
+name: Site security guard
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Look for tampering
+        run: |
+          cat > /tmp/guard.py <<'PY'
+          import re, glob, html, sys, os
+
+          HOSTS = {"waleed4440.github.io", "waleedstudio.itch.io", "talasimiastudio.itch.io",
+                   "appgallery.cloud.huawei.com", "www.tiktok.com", "x.com", "youtube.com",
+                   "docs.google.com", "fonts.googleapis.com", "fonts.gstatic.com", "gc.zgo.at",
+                   "schema.org", "www.sitemaps.org", "www.w3.org", "talasimiastudio.goatcounter.com"}
+          EXACT = {
+              "waleedstudio.itch.io": {"/skybound-crest", "/exam-cheat"},
+              "talasimiastudio.itch.io": {"/dicecity-i"},
+              "appgallery.cloud.huawei.com": {"/ag/n/app/C120124301", "/ag/n/app/C120192903"},
+              "www.tiktok.com": {"/@talasimia.studio"},
+              "x.com": {"/talasimiastudio"},
+              "youtube.com": {"/@talasimiastudio"},
+              "docs.google.com": {"/forms/d/e/1FAIpQLSfB6i-sB8DUi7QM_X2E_yr08K7TQn_4CKRXIXUrxPRhZcgs3Q/viewform"},
+          }
+          EMAIL = "talasimiastudio20112@gmail.com"
+          problems = []
+
+          for f in glob.glob("**/*.js", recursive=True):
+              if f not in ("app.js", "sw.js"):
+                  problems.append(f + ": unknown script file")
+
+          files = glob.glob("*.html") + glob.glob("*.js")
+          for f in files:
+              text = html.unescape(open(f, encoding="utf-8", errors="replace").read())
+              for host, path in re.findall(r"https?://([A-Za-z0-9.-]+\.[A-Za-z]{2,})(?::\d+)?([^\s\"'<>?#\\)]*)", text):
+                  host = host.lower()
+                  if host not in HOSTS:
+                      problems.append(f + ": unknown address " + host)
+                  elif host in EXACT and path.rstrip("/") not in EXACT[host]:
+                      problems.append(f + ": changed link " + host + path)
+              for addr in re.findall(r"mailto:([^\"'?\s+]+)", text):
+                  if addr != EMAIL:
+                      problems.append(f + ": unknown email " + addr)
+              if f == "app.js":
+                  m = re.search(r"var GC='([^']*)'", text)
+                  if not m or m.group(1) not in ("", "talasimiastudio"):
+                      problems.append(f + ": statistics account changed")
+              if f.endswith(".html") and not f.startswith("google"):
+                  if "Content-Security-Policy" not in text:
+                      problems.append(f + ": security policy removed")
+                  if re.search(r"<[^>]+\son[a-z]+\s*=", text):
+                      problems.append(f + ": hidden inline code")
+                  if re.search(r"<script[^>]+src\s*=\s*[\"']?(?:https?:)?//", text):
+                      problems.append(f + ": outside script")
+                  if re.search(r"http-equiv\s*=\s*[\"']?refresh", text, re.I):
+                      problems.append(f + ": automatic redirect added")
+                  if re.search(r"<(?:iframe|object|embed)\b", text, re.I):
+                      problems.append(f + ": embedded frame added")
+
+          if problems:
+              print("SECURITY CHECK FAILED")
+              for p in sorted(set(problems)):
+                  print(" -", p)
+              sys.exit(1)
+          print("All clear:", len(files), "files checked")
+          PY
+          python3 /tmp/guard.py
