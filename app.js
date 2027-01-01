@@ -283,11 +283,21 @@
     dcube.style.transition=anim?'transform 1.25s cubic-bezier(.15,.8,.25,1)':'none';
     dcube.style.transform='rotateX(-20deg) rotateY(25deg) rotateY('+y+'deg) rotateX('+x+'deg)';
   }
+  /* hidden story messages for some dice faces (shown as written, in both languages) */
+  var STORY={"1": "📁 CASE FILE: 017\n\nالحالة: غير مغلقة.\n\nالمشتبه بهم: غير معروفين.\n\nالحقيقة: مخفية.\n\nهناك شيء داخل NOVA لا يريد أحد أن يعرفه...", "2": "الطريق كان مظلم ولم اري سوا عجوزه تطلب المساعدة وثم #$@&#:$--$"};
   function renderRoll(){
     if(!rollMsg)return;
+    rollMsg.classList.remove('story');
     if(!lastRoll){rollMsg.innerHTML='';return}
-    var t=TX[L];
-    rollMsg.innerHTML='<div class="hnum">'+lastRoll+'</div><div><span>'+t.rolled(lastRoll)+'</span><strong>'+t.soonMsg+'</strong>'+(t.soonSub?'<span class="sub">'+t.soonSub+'</span>':'')+'</div>';
+    var t=TX[L],head='<div class="hnum">'+lastRoll+'</div><div><span>'+t.rolled(lastRoll)+'</span>';
+    if(STORY[lastRoll]){
+      rollMsg.classList.add('story');
+      rollMsg.innerHTML=head+'</div>';
+      var p=document.createElement('p');p.dir='rtl';p.textContent=STORY[lastRoll];
+      rollMsg.appendChild(p);
+      return;
+    }
+    rollMsg.innerHTML=head+'<strong>'+t.soonMsg+'</strong>'+(t.soonSub?'<span class="sub">'+t.soonSub+'</span>':'')+'</div>';
   }
   function rattle(){
     try{
